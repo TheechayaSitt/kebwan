@@ -1774,9 +1774,7 @@ addEventListener('resize',()=>{const b=$('tabBlob');if(b){b.style.transition='no
 /* the greeting intro, once a day */
 function playIntro(){
   const I=$('intro');if(!I)return;
-  let seen='';try{seen=localStorage.getItem('kebwan-intro')||''}catch(e){}
-  if(RM.matches||seen===TODAY()){I.hidden=true;return}
-  try{localStorage.setItem('kebwan-intro',TODAY())}catch(e){}
+  if(RM.matches){I.hidden=true;return}
   const h=new Date().getHours(),name=(S.name||'').trim(),hi=(h<11?'อรุณสวัสดิ์':h<16?'สวัสดีตอนบ่าย':h<19?'สวัสดีตอนเย็น':'ราตรีสวัสดิ์')+(name?' '+name:''),O=$('inOrb'),T=$('inTxt');
   let done=false;const end=()=>{if(done)return;done=true;I.classList.add('open');setTimeout(()=>{I.hidden=true},950)};
   I.onclick=end;
@@ -1832,7 +1830,7 @@ function showTab(t){
   document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
   const after=()=>{renderSteps();if(rec(TODAY()).card!=null&&sel===TODAY()&&step===1)setStep(2)};
   $('mStart').addEventListener('click',after);$('mSkip').addEventListener('click',()=>{if(sel===TODAY()&&step===1)setStep(2)});
-  document.body.classList.add('t-today');step=firstOpen(sel);renderSteps();requestAnimationFrame(()=>{const b=$('tabBlob');b.style.transition='none';moveBlob();requestAnimationFrame(()=>b.style.transition='')});playIntro();
+  document.body.classList.add('t-today');step=1;renderSteps();scrollTo({top:0});requestAnimationFrame(()=>{const b=$('tabBlob');b.style.transition='none';moveBlob();requestAnimationFrame(()=>b.style.transition='')});playIntro();
 })();
 if(document.fonts)Promise.all(['700 60px Anuphan','500 30px Anuphan','700 60px "Josefin Sans"'].map(f=>document.fonts.load(f))).then(()=>{bmCache.clear();drawCard();renderMonth();renderAlbum();kick()}).catch(()=>{});
 }

@@ -513,6 +513,21 @@ span.bt{display:inline-block!important;white-space:nowrap!important}
 .sc-dot{position:absolute;width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--st)}
 .sc-dot.d1{right:15cqw;top:20cqw}.sc-dot.d2{left:18cqw;top:48%;background:var(--tb);box-shadow:0 0 0 .5cqw #fff}
 .front.scrap .holo{mix-blend-mode:soft-light}
+
+/* readability on the scrapbook card */
+.front.scrap b>span{white-space:normal!important;max-width:100%;text-wrap:balance}
+.front.scrap b{line-height:1.12}
+.front.scrap em{font-size:4.3cqw!important;color:#2f2b36!important;margin-top:5cqw}
+.sc-oval{font-size:4cqw;font-weight:600}
+.front.scrap .sc-tape{font-size:3.4cqw!important}
+.sc-paper{padding:14cqw 6cqw 17cqw}
+.morning{padding-top:clamp(14px,2.4vh,28px);padding-bottom:clamp(12px,2vh,24px)}
+.morning .mtop h2{margin-top:6px}
+#mHint{margin-top:4px}
+.mfoot{padding-top:40px}
+
+.sc-paper{transform:none}
+.front.scrap{-webkit-font-smoothing:antialiased}
 </style>
 </head>
 <body>
@@ -1642,7 +1657,7 @@ function buildCard(i,flipped){
   const sh1=document.createElement('i');sh1.className='sc-sheet a';const sh2=document.createElement('i');sh2.className='sc-sheet b';
   const pa=document.createElement('div');pa.className='sc-paper';
   const ov=document.createElement('span');ov.className='sc-oval';ov.textContent=cat;
-  const b=document.createElement('b');{const cl=q.split(' ').filter(Boolean),len=x=>x.replace(/[ัิ-ฺ็-๎]/g,'').length,n=Math.max(...cl.map(len));b.style.fontSize=Math.max(5.6,Math.min(9.6,96/n)).toFixed(2)+'cqw';const h1=v%cl.length,h2=cl.length>1?(h1+1+(v>>3)%(cl.length-1))%cl.length:-1;cl.forEach((x,k)=>{const sp=document.createElement('span');sp.textContent=x;if(k===h1)sp.className='hl1';else if(k===h2)sp.className='hl2';b.append(sp)})}
+  const b=document.createElement('b');{const cl=q.split(' ').filter(Boolean),len=x=>x.replace(/[ัิ-ฺ็-๎]/g,'').length,n=Math.max(...cl.map(len));b.style.fontSize=Math.max(7.6,Math.min(11,128/n)).toFixed(2)+'cqw';const h1=v%cl.length,h2=cl.length>1?(h1+1+(v>>3)%(cl.length-1))%cl.length:-1;cl.forEach((x,k)=>{const sp=document.createElement('span');sp.textContent=x;if(k===h1)sp.className='hl1';else if(k===h2)sp.className='hl2';b.append(sp)})}
   const em=document.createElement('em');em.textContent='ลองทำวันนี้ · '+act;
   const ft=document.createElement('i');ft.className='fb sc-tape';ft.textContent='No. '+String(i+1).padStart(3,'0')+' / '+DECK.length+' · เก็บวัน';
   pa.append(ov,b,em,ft);
@@ -1651,7 +1666,7 @@ function buildCard(i,flipped){
   {const h=document.createElement('i');h.className='holo';front.append(h)}inn.append(back,front);el.append(inn);el.setAttribute('aria-label',flipped?'การ์ด'+cat+': '+q:'การ์ดคว่ำ กดเพื่อเปิด');return el;
 }
 function bigScale(el){return 1}
-function bigW(){const D=$('deck'),h=(D&&D.clientHeight)||innerHeight*.6;return Math.round(Math.max(180,Math.min(h*.9/1.6,innerWidth*.84,420)))}
+function bigW(){const D=$('deck'),h=(D&&D.clientHeight)||innerHeight*.6;return Math.round(Math.max(200,Math.min(h*.98/1.6,innerWidth*.86,460)))}
 function openMorning(){
   const t=TODAY(),r=rec(t),D=$('deck');D.replaceChildren();$('mDate').textContent='อรุณสวัสดิ์ · '+thDate(t,{weekday:'long',day:'numeric',month:'long'});
   if(r.card!=null){const el=buildCard(r.card,true);D.append(el);el.style.animation='none';requestAnimationFrame(()=>{el.style.width=bigW()+'px';spinnable(el)});blurType($('mTitle2'),'การ์ดของเช้านี้',200);$('mHint').textContent='';$('mStart').hidden=false;$('mSkip').hidden=true;$('mShuf').hidden=false;$('mShuf').textContent='↻ เปิดใบใหม่'}
@@ -1842,7 +1857,7 @@ function spinnable(el){
     if(!drag){
       if(Math.abs(vy)>.05||Math.abs(vx)>.05){ry+=vy*dt;rx+=vx*dt;vy*=Math.pow(.94,dt);vx*=Math.pow(.9,dt)}
       const home=Math.round(ry/360)*360,idleT=t/1000;
-      ty=home+(Math.abs(vy)<.6?Math.sin(idleT*.9)*6:0);tx=Math.abs(vx)<.6?Math.cos(idleT*.7)*4:rx;
+      ty=home+(Math.abs(vy)<.6?Math.sin(idleT*.9)*3:0);tx=Math.abs(vx)<.6?Math.cos(idleT*.7)*2:rx;
       if(Math.abs(vy)<.6){ry+=(ty-ry)*.08*dt;rx+=(tx-rx)*.08*dt}
     }
     paint();raf=requestAnimationFrame(loop)};

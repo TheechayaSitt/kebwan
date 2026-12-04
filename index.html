@@ -542,6 +542,20 @@ span.bt{display:inline-block!important;white-space:nowrap!important}
 .morning.wide .mside .mcount{display:none}
 .ms-no{margin:0;font-size:12.5px;opacity:.4;letter-spacing:.04em}
 .morning.wide .spinhint{display:none}
+
+.fc.spin{filter:none!important}
+.fc.spin .face{box-shadow:0 26px 60px #0000008c}
+.holo::after{animation:none!important}
+.fc.spin .in{will-change:transform}
+
+.bko,.sthead .orb3,.donewrap .orb3{animation-play-state:paused}
+.fc:hover .bko,.sthead:hover .orb3{animation-play-state:running}
+.mbtn.main{animation-duration:8s}
+
+.mbtn.main{animation-play-state:paused}
+.mbtn.main:hover,.mbtn.main:focus-visible{animation-play-state:running}
+.orb3{animation-play-state:paused}
+.intro .orb3,.orb3:hover,.sthead:hover .orb3,.fc:hover .bko{animation-play-state:running}
 </style>
 </head>
 <body>
@@ -1250,7 +1264,7 @@ function drawMark(c,x,y,r,label,ink,locked){
 /* ---------- live hero pile ---------- */
 const hv=$('hero'),hc=hv.getContext('2d');let HW=0,HH=0,running=false,visible=true,t0=performance.now();
 const live=new Map();let bgNow=null,bgTo=null,heroInfo=null;
-function resize(){const dpr=Math.min(2,devicePixelRatio||1);HW=hv.clientWidth;HH=hv.clientHeight;if(!HW||!HH)return;hv.width=HW*dpr;hv.height=HH*dpr;hc.setTransform(dpr,0,0,dpr,0,0);syncLive();kick()}
+function resize(){const dpr=Math.min(1.5,devicePixelRatio||1);HW=hv.clientWidth;HH=hv.clientHeight;if(!HW||!HH)return;hv.width=HW*dpr;hv.height=HH*dpr;hc.setTransform(dpr,0,0,dpr,0,0);syncLive();kick()}
 new ResizeObserver(resize).observe(hv);
 new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible)kick()}).observe(hv);
 function layoutHero(){
@@ -1276,8 +1290,10 @@ function syncLive(bump){
 }
 let skyFrom=null,skyTo=null,skyMix=1;
 function kick(){if(!running&&visible&&HW){running=true;requestAnimationFrame(frame)}}
+let lastFrame=0;
 function frame(now){
-  if(!HW||!HH){running=false;return}
+  if(!HW||!HH||document.querySelector('.morning.on')){running=false;return}
+  if(now-lastFrame<31){requestAnimationFrame(frame);return}lastFrame=now;
   const t=(now-t0)/1000,c=hc,calm=RM.matches;let moving=false;
   if(bgTo){bgNow=bgNow.map((v,i)=>{const n=v+(bgTo[i]-v)*(calm?1:.05);if(Math.abs(bgTo[i]-n)>.4)moving=true;return n})}
   if(skyTo){if(skyMix<1){skyMix=Math.min(1,skyMix+.02);moving=true}if(skyMix<1)drawSky(c,HW,HH,skyFrom,t,7);drawSky(c,HW,HH,skyTo,calm?0:t,7,skyMix<1?skyMix:1);if(dark()){c.fillStyle='rgba(5,8,20,.35)';c.fillRect(0,0,HW,HH)}}
@@ -1693,7 +1709,7 @@ function openMorning(){
   $('mCount').textContent='เปิดไปแล้ว '+openedCount()+' / '+DECK.length+' ใบ';
   $('morning').classList.add('on');
 }
-const closeMorning=()=>$('morning').classList.remove('on');
+const closeMorning=()=>{$('morning').classList.remove('on');kick()};
 /* draw again: today's card goes back to the deck and a fresh spread is dealt */
 function redraw(){const t=TODAY();if(rec(t).card!=null){days[t]={...rec(t),card:null};saveDay(t)}const D=$('deck');D.querySelectorAll('.fc').forEach(o=>o.classList.add('gone'));mShuf++;if(!$('morning').classList.contains('on')){openMorning();return}setTimeout(openMorning,RM.matches?0:380)}
 $('mStart').onclick=closeMorning;$('mShuf').onclick=redraw;$('mSkip').onclick=()=>{mSkipped=true;closeMorning()};$('cardBtn').onclick=openMorning;
@@ -1878,20 +1894,23 @@ function spinnable(el){
     const a=((ry%360)+360)%360,face=Math.abs(rx)/40+Math.min(1,Math.abs(Math.sin(a*Math.PI/180))*1.4);
     el.style.setProperty('--hp',Math.min(1,face).toFixed(3));el.style.setProperty('--hx',(50+ry*1.1)+'%');el.style.setProperty('--hy',(50+rx*1.6)+'%');
     el.style.setProperty('--gx',(50-Math.sin(ry*Math.PI/180)*55)+'%');el.style.setProperty('--gy',(35+rx*1.4)+'%')};
+  let hx=null,hy=null;
   const loop=t=>{const dt=Math.min(32,t-(lastT||t))/16;lastT=t;
     if(!drag){
       if(Math.abs(vy)>.05||Math.abs(vx)>.05){ry+=vy*dt;rx+=vx*dt;vy*=Math.pow(.94,dt);vx*=Math.pow(.9,dt)}
-      const home=Math.round(ry/360)*360,idleT=t/1000;
-      ty=home+(Math.abs(vy)<.6?Math.sin(idleT*.9)*3:0);tx=Math.abs(vx)<.6?Math.cos(idleT*.7)*2:rx;
-      if(Math.abs(vy)<.6){ry+=(ty-ry)*.08*dt;rx+=(tx-rx)*.08*dt}
+      const home=Math.round(ry/360)*360;ty=hy!=null?home+hy:home;tx=hx!=null?hx:0;
+      if(Math.abs(vy)<.6){ry+=(ty-ry)*.1*dt;rx+=(tx-rx)*.1*dt}
     }
-    paint();raf=requestAnimationFrame(loop)};
-  if(!RM.matches)raf=requestAnimationFrame(loop);else paint();
-  el.addEventListener('pointerdown',e=>{drag=true;el.classList.add('drag');lx=e.clientX;ly=e.clientY;vx=vy=0;el.setPointerCapture(e.pointerId);hint.style.opacity=0});
+    paint();
+    if(drag||Math.abs(vy)>.05||Math.abs(vx)>.05||Math.abs(ty-ry)>.05||Math.abs(tx-rx)>.05)raf=requestAnimationFrame(loop);else{raf=0;lastT=0}};
+  const wake=()=>{if(!raf&&!RM.matches)raf=requestAnimationFrame(loop)};
+  paint();
+  el.addEventListener('pointerdown',e=>{drag=true;wake();el.classList.add('drag');lx=e.clientX;ly=e.clientY;vx=vy=0;el.setPointerCapture(e.pointerId);hint.style.opacity=0});
   el.addEventListener('pointermove',e=>{
     if(drag){const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;vy=dx*.55;vx=-dy*.35;ry+=vy;rx=Math.max(-35,Math.min(35,rx-dy*.35));if(RM.matches)paint()}
-    else if(e.pointerType==='mouse'){const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;ry+=((Math.round(ry/360)*360+px*24)-ry)*.25;rx+=((-py*18)-rx)*.25}});
-  const up=()=>{drag=false;el.classList.remove('drag')};
+    else if(e.pointerType==='mouse'){const r=el.getBoundingClientRect();hy=((e.clientX-r.left)/r.width-.5)*22;hx=-((e.clientY-r.top)/r.height-.5)*16;wake()}});
+  el.addEventListener('pointerleave',()=>{hx=hy=null;wake()});
+  const up=()=>{drag=false;el.classList.remove('drag');wake()};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
   const stop=new MutationObserver(()=>{if(!el.isConnected){cancelAnimationFrame(raf);stop.disconnect()}});stop.observe(el.parentNode||document.body,{childList:true});
 }

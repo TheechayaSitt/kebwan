@@ -368,7 +368,7 @@ body.t-mood>section.band:not(#moodtr),body.t-book>section.band:not(#journal):not
 .intxt{position:absolute;left:0;right:0;top:46%;translate:0 -50%;margin:0;text-align:center;font:500 clamp(34px,9vw,64px)/1.1 Kanit,Anuphan,sans-serif;letter-spacing:-.01em;padding-right:var(--pad,0px)}
 .intxt.out .bt i{animation:btOut .5s var(--glide) both;animation-delay:calc((var(--n) - var(--k))*18ms)}
 @keyframes btOut{to{opacity:0;filter:blur(12px);transform:translateY(-.1em)}}
-@media (prefers-reduced-motion:reduce){.orb3{animation:none;transition:none}.bt i,.flin>*{animation:none}.intro{display:none}}
+@media (prefers-reduced-motion:reduce){.orb3{animation:none;transition:none}.bt i,.flin>*{animation:none}.intro{transition:opacity .5s linear}.intro.calm .intxt{top:calc(46% + 100px)}}
 
 .front b span .bt,.front.mesh b .bt{display:inline-block;white-space:nowrap}
 
@@ -1787,7 +1787,7 @@ addEventListener('resize',()=>{const b=$('tabBlob');if(b){b.style.transition='no
 /* the greeting intro, once a day */
 function playIntro(){
   const I=$('intro');if(!I)return;
-  if(RM.matches){I.hidden=true;return}
+  if(RM.matches){/* calmer version: still ring + greeting, then fade */I.classList.add('calm');const h0=new Date().getHours(),nm=(S.name||'').trim();$('inOrb').dataset.shape='ring';$('inTxt').textContent=(h0<11?'อรุณสวัสดิ์':h0<16?'สวัสดีตอนบ่าย':h0<19?'สวัสดีตอนเย็น':'ราตรีสวัสดิ์')+(nm?' '+nm:'');I.onclick=()=>{I.hidden=true};setTimeout(()=>{I.style.opacity=0;setTimeout(()=>{I.hidden=true},500)},1600);return}
   const h=new Date().getHours(),name=(S.name||'').trim(),hi=(h<11?'อรุณสวัสดิ์':h<16?'สวัสดีตอนบ่าย':h<19?'สวัสดีตอนเย็น':'ราตรีสวัสดิ์')+(name?' '+name:''),O=$('inOrb'),T=$('inTxt');
   let done=false;const end=()=>{if(done)return;done=true;I.classList.add('open');setTimeout(()=>{I.hidden=true},950)};
   I.onclick=end;

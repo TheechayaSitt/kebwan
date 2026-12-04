@@ -244,6 +244,78 @@ li.ed{display:grid;gap:8px;background:#f1efe6;border-radius:16px;padding:10px}
 .front.mesh em{margin:auto 0 0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;font-size:3.5cqw;font-weight:300;opacity:.78;text-shadow:none;max-width:86%}
 .front.mesh .fb{position:absolute;left:0;right:0;bottom:5.5cqw;margin:0;font-size:2.8cqw;opacity:.45;letter-spacing:.14em}
 .front.mesh em{position:absolute;left:7cqw;right:7cqw;bottom:11cqw;margin:0 auto}
+
+/* ---------- app shell: one step at a time + tab bar ---------- */
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+body:not(.t-today) #today{display:none}
+body.t-today>section.band{display:none}
+body.t-mood>section.band:not(#moodtr),body.t-book>section.band:not(#journal):not(#album),body.t-sum>section.band:not(#month){display:none}
+#vlog,#share{display:none!important}
+.nav a,#cardBtn{display:none}
+.tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;gap:4px;padding:6px;border-radius:999px;background:#fbfaf3eb;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 40px #0b0f0a40,inset 0 0 0 1px #1f1a2e12}
+.tabbar button{border:0;background:none;color:#6a6577;display:grid;justify-items:center;gap:2px;min-width:68px;padding:7px 12px 6px;border-radius:999px;font:500 12px Anuphan,Kanit,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current=page]{background:var(--ink);color:#fff}
+.steps{list-style:none;margin:14px 0 4px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:5px;justify-items:center;width:100%;font-size:11.5px;color:#8a8496;text-align:center}
+.steps button::before{content:"";height:5px;width:100%;border-radius:99px;background:#e6e2d4;transition:background .4s}
+.steps button.done::before{background:color-mix(in srgb,var(--ink) 45%,#e6e2d4)}
+.steps button[aria-current=step]{color:var(--ink);font-weight:600}
+.steps button[aria-current=step]::before{background:var(--ink)}
+.steps button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.sthead{margin:14px 0 10px}
+.sthead h3{margin:0;font-size:22px;font-weight:700;line-height:1.3}
+.sthead p{margin:4px 0 0;font-size:13.5px;color:#6a6577}
+.stp{display:none}
+.stp.on{display:block;animation:stIn .5s var(--spring)}
+@keyframes stIn{from{opacity:0;transform:translateX(14px)}}
+.stp.on.back{animation-name:stInB}
+@keyframes stInB{from{opacity:0;transform:translateX(-14px)}}
+.stnav{position:sticky;bottom:-18px;display:flex;justify-content:space-between;gap:10px;margin:16px -20px -18px;padding:12px 20px 16px;background:linear-gradient(transparent,var(--paper) 30%)}
+.stnav .btn.dk{flex:1;justify-content:center}
+.stnav .btn.o{color:var(--ink)}
+#st1 .mcard{display:grid;justify-items:center;gap:14px;padding:6px 0}
+#st1 .mcard .fc{position:relative;left:auto;top:auto;transform:none;animation:none;width:min(210px,56vw);cursor:default}
+#st1 .mcard .fc .in{transition:none}
+.cta{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;gap:6px;width:100%;min-height:170px;border-radius:24px;color:#fff;text-align:center;font:500 20px Kanit,Anuphan,sans-serif;background:radial-gradient(120% 80% at 0% 0%,#060818 0%,transparent 60%),radial-gradient(85% 60% at 20% 110%,#b13cf0 0%,transparent 62%),radial-gradient(90% 70% at 105% 100%,#8fb0ff 0%,transparent 64%),linear-gradient(162deg,#060818 0%,#1f4fe0 50%,#8fb0ff 125%);box-shadow:0 18px 40px #1f4fe040;transition:transform .4s var(--spring)}
+.cta small{font:300 13.5px Kanit,sans-serif;opacity:.8}
+.cta:hover{transform:translateY(-3px)}
+.cta:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.stp .story{font-size:20px;margin:6px 0 12px;min-height:0}
+.stp .kick,.stp h2{display:none}
+.stp .vhead{display:block}
+.stp .vhead .row{display:flex;flex-wrap:wrap;gap:8px}
+.stp .sub{font-size:13.5px;color:#6a6577;margin:10px 0 6px;opacity:1}
+.stp .cardside{margin-top:18px;max-width:none}
+.stp .cardside canvas{width:100%;height:auto;border-radius:16px}
+.stp .cardside .row{flex-wrap:wrap}
+.panel .status{margin-top:10px;font-size:13px;color:#6a6577}
+.donebox{text-align:center;padding:10px 0 4px}
+.donebox b{display:block;font:500 20px Kanit,sans-serif}
+.donebox p{margin:4px 0 0;font-size:13.5px;color:#6a6577}
+#month details{margin-top:28px}
+@media(max-width:760px){
+  .hero>canvas{height:min(400px,42vh)}
+  .panel{margin-top:-28px;border-radius:26px 26px 22px 22px}
+  .stnav{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));margin:0;padding:8px;border-radius:999px;background:#fbfaf3eb;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px #0b0f0a33,inset 0 0 0 1px #1f1a2e12;z-index:24}
+  body:not(.t-today) .stnav{display:none}
+  .panel{padding-bottom:84px}
+  body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  .tabbar{left:12px;right:12px;transform:none;justify-content:space-around}
+  .tabbar button{min-width:0;flex:1}
+}
+@media(min-width:761px){.panel{max-height:calc(100% - 140px);top:96px}.hero{height:calc(100vh - 0px);min-height:660px}}
+
+.stp .in{background:#fff;color:var(--ink);border:1.5px solid #e4e1d6;border-radius:14px}
+.stp .in::placeholder{color:#a39fae}
+.stp .fl{color:#6a6577;font-size:13px;display:block;margin:14px 0 6px}
+.stp .tabs{justify-content:center}
+.stp .tab{color:var(--ink)}
+.stp .tab[aria-selected=true]{background:var(--ink);color:#fff}
+.stp .btn.o{color:var(--ink)}
+
+.stp #mzLbl{display:none}
+#stBack[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -350,13 +422,23 @@ li.ed{display:grid;gap:8px;background:#f1efe6;border-radius:16px;padding:10px}
       <h1 id="dLabel">วันนี้</h1>
       <button class="ib" id="next" aria-label="วันถัดไป">›</button>
     </div>
+    <ol class="steps" id="steps"></ol>
+    <div class="sthead"><h3 id="stTitle"></h3><p id="stHint"></p></div>
+    <div class="stp" data-s="1" id="st1"><div id="stCard"></div></div>
+    <div class="stp" data-s="2" id="st2">
     <p class="lbl" id="mzLbl">ตอนนี้รู้สึกยังไง</p>
     <div class="emo" id="moods"></div>
     <div class="feel" id="feel" hidden></div>
     <div class="chk" id="chk"></div>
+    </div>
+    <div class="stp" data-s="3" id="st3">
     <div class="score"><div class="bar"><i id="sBar"></i></div><b id="sTxt">0/0</b></div>
     <ul class="list" id="list"></ul>
     <div class="tb"><button class="btn sm" id="editBtn">แก้ไขรายการ</button><button class="btn sm" id="todayBtn" hidden>กลับไปวันนี้</button></div>
+    </div>
+    <div class="stp" data-s="4" id="st4"></div>
+    <div class="stp" data-s="5" id="st5"></div>
+    <div class="stnav"><button type="button" class="btn o sm" id="stBack">‹ ย้อน</button><button type="button" class="btn dk" id="stNext">ถัดไป ›</button></div>
   </div>
   <span class="vert">KEEP THE DAY</span>
   <span class="hint" id="weekTxt">สัปดาห์นี้ 0/7 ภาพ</span>
@@ -441,6 +523,12 @@ label.btn{display:inline-flex;align-items:center}
 .glow{animation:glow 1.8s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 0 8px #ffffff40}}
 </style>
+<nav class="tabbar" id="tabbar" aria-label="เมนูหลัก">
+  <button type="button" data-t="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>วันนี้</button>
+  <button type="button" data-t="mood"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>อารมณ์</button>
+  <button type="button" data-t="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 .3-2.5-1.8-5.5-1.8-8-.3z"/><path d="M12 5.8v13.5"/></svg>สมุด</button>
+  <button type="button" data-t="sum"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.8v3.4M16 2.8v3.4"/></svg>สรุป</button>
+</nav>
 <section class="band" id="vlog">
   <div class="wrap">
     <div class="vhead">
@@ -667,7 +755,7 @@ const dark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'
 /* ---------- sky: every mood is a sky ---------- */
 const SKIES={proud:{n:'ฟ้ารุ่งอรุณ',t:'A GOLDEN SUNRISE',c:['#3a5a9e','#e2876a','#ffd48e'],sun:[.5,.76,'#fff1c4'],cl:'#ffe0c8',hill:['#7a5a6a','#56404f']},joy:{n:'ฟ้าส้มยามเย็น',t:'GOLDEN HOUR',c:['#3d6fae','#f2a25e','#ffe3a6'],sun:[.74,.6,'#fff3cc'],cl:'#ffe9cf',hill:['#8a5a4a','#663f36']},interest:{n:'ฟ้าหลังฝน',t:'AFTER THE RAIN',c:['#4583bf','#9fc8e6','#eef0dc'],sun:[.84,.16,'#fff8dc'],cl:'#ffffff',hill:['#4f8a7f','#386a62'],rainbow:1},confident:{n:'ฟ้าใส',t:'CLEAR SKY DAY',c:['#3f86c8','#86bfe8','#f4e6c2'],sun:[.72,.2,'#fff6d2'],cl:'#ffffff',hill:['#4f7d8f','#36606f']},love:{n:'ฟ้าชมพูยามเย็น',t:'A PINK SUNSET',c:['#4a4f9e','#d9738b','#ffc27a'],sun:[.3,.62,'#ffd9a0'],cl:'#ffd8de',hill:['#6a4a78','#4a3560']},peace:{n:'ฟ้ายามเช้า',t:'A SOFT MORNING SKY',c:['#7fb3d6','#c4dfea','#f6ecdf'],sun:[.25,.3,'#fffbea'],cl:'#ffffff',hill:['#5f8396','#466a7d']},shame:{n:'ฟ้าหมอก',t:'A MISTY MORNING',c:['#5d8c96','#a7c6c7','#e6ece7'],sun:[.3,.36,'#f7faf2'],cl:'#f2f6f4',hill:['#5f7f84','#47676c'],mist:1},sad:{n:'ฟ้าครึ้ม',t:'OVERCAST AND STILL',c:['#566a80','#8fa1b2','#c9d1d6'],sun:null,cl:'#e6ebef',hill:['#4e6070','#3b4a58'],rain:1},surprise:{n:'ฟ้าดาวตก',t:'A SHOOTING STAR',c:['#191d55','#38408f','#8a7fc4'],sun:null,cl:'#a9a3d8',hill:['#2a2a62','#1c1c48'],stars:1,meteor:1},fear:{n:'ฟ้าคืนเดือนมืด',t:'A MOONLESS NIGHT',c:['#0e1130','#26224f','#463a68'],sun:null,cl:'#5a5480',hill:['#1a1836','#110f26'],stars:1},disgust:{n:'ฟ้าสนธยา',t:'LAVENDER DUSK',c:['#2e2f62','#7b6aa8','#e8a69c'],sun:[.66,.7,'#ffd7c2'],cl:'#d9c6ec',hill:['#3d3566','#2a2450'],stars:1},anger:{n:'ฟ้าคะนอง',t:'A STORM PASSING',c:['#232838','#4c4b5c','#c4875a'],sun:null,cl:'#7d7a8c',hill:['#2a2a38','#1c1c28']}};
 const skyCache=new Map();
-function skyBase(W,H,m){const key=m+'|'+(W|0)+'x'+(H|0);if(skyCache.has(key))return skyCache.get(key);if(skyCache.size>24)skyCache.clear();const k=SKIES[m],cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),R=rnd(hash(m));
+function skyBase(W,H,m){W=Math.max(8,W|0);H=Math.max(8,H|0);const key=m+'|'+(W|0)+'x'+(H|0);if(skyCache.has(key))return skyCache.get(key);if(skyCache.size>24)skyCache.clear();const k=SKIES[m],cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),R=rnd(hash(m));
   const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,k.c[0]);g.addColorStop(.55,k.c[1]);g.addColorStop(.9,k.c[2]);c.fillStyle=g;c.fillRect(0,0,W,H);
   if(k.stars)for(let i=0;i<120;i++){c.fillStyle=`rgba(255,255,255,${.3+R()*.6})`;c.beginPath();c.arc(R()*W,R()*H*.5,R()*1.4+.3,0,Math.PI*2);c.fill()}
   if(k.sun){const[x,y,col]=k.sun,sx=x*W,sy=y*H,r=Math.min(W,H)*.07,gl=c.createRadialGradient(sx,sy,0,sx,sy,r*7);gl.addColorStop(0,col+'cc');gl.addColorStop(.25,col+'44');gl.addColorStop(1,col+'00');c.fillStyle=gl;c.fillRect(0,0,W,H);c.fillStyle=col;c.beginPath();c.arc(sx,sy,r,0,Math.PI*2);c.fill()}
@@ -682,7 +770,7 @@ function cloudSprite(m,i){const key=m+i;if(cloudCache.has(key))return cloudCache
   for(let j=0;j<9;j++){const x=W*(.2+R()*.6),y=H*(.45+R()*.25),rx=W*(.1+R()*.12),ry=rx*(.55+R()*.3),g=c.createRadialGradient(x-rx*.2,y-ry*.4,rx*.1,x,y,rx);g.addColorStop(0,k.cl);g.addColorStop(.7,k.cl+'dd');g.addColorStop(1,k.cl+'00');c.fillStyle=g;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill()}
   c.filter='none';c.globalCompositeOperation='source-atop';const sh=c.createLinearGradient(0,0,0,H);sh.addColorStop(0,'rgba(255,255,255,.25)');sh.addColorStop(1,'rgba(40,50,80,.18)');c.fillStyle=sh;c.fillRect(0,0,W,H);cloudCache.set(key,cv);return cv}
 /* sky with drifting clouds; t moves them, seed places them */
-function drawSky(c,W,H,m,t=0,seed=1,alpha=1){if(!SKIES[m])m='peace';c.save();c.globalAlpha=alpha;c.drawImage(skyBase(Math.min(1400,W|0),Math.min(1400,H|0),m),0,0,W,H);const R=rnd(seed+hash(m));for(let i=0;i<6;i++){const sp=cloudSprite(m,i%4),s=Math.min(W,H)*(.45+R()*.5)/420,y=H*(.06+R()*.5),v=(4+R()*8)*(W/700),x=((R()*W*1.4+t*v)%(W*1.4))-W*.25;c.globalAlpha=alpha*(.55+R()*.4);c.drawImage(sp,x,y,420*s,170*s)}c.restore()}
+function drawSky(c,W,H,m,t=0,seed=1,alpha=1){if(!(W>0&&H>0))return;if(!SKIES[m])m='peace';c.save();c.globalAlpha=alpha;c.drawImage(skyBase(Math.min(1400,W|0),Math.min(1400,H|0),m),0,0,W,H);const R=rnd(seed+hash(m));for(let i=0;i<6;i++){const sp=cloudSprite(m,i%4),s=Math.min(W,H)*(.45+R()*.5)/420,y=H*(.06+R()*.5),v=(4+R()*8)*(W/700),x=((R()*W*1.4+t*v)%(W*1.4))-W*.25;c.globalAlpha=alpha*(.55+R()*.4);c.drawImage(sp,x,y,420*s,170*s)}c.restore()}
 const skyOf=m=>SKIES[m]||SKIES.peace;
 const bgOf=m=>{const c=MOODS[m].bg;return dark()?mix(c,'#0d0f12',.55):c};
 const backOut=p=>{const s=1.9;p-=1;return p*p*((s+1)*p+s)+1};
@@ -928,7 +1016,7 @@ function drawMark(c,x,y,r,label,ink,locked){
 /* ---------- live hero pile ---------- */
 const hv=$('hero'),hc=hv.getContext('2d');let HW=0,HH=0,running=false,visible=true,t0=performance.now();
 const live=new Map();let bgNow=null,bgTo=null,heroInfo=null;
-function resize(){const dpr=Math.min(2,devicePixelRatio||1);HW=hv.clientWidth;HH=hv.clientHeight;if(!HW||!HH)return;hv.width=HW*dpr;hv.height=HH*dpr;hc.setTransform(dpr,0,0,dpr,0,0);syncLive()}
+function resize(){const dpr=Math.min(2,devicePixelRatio||1);HW=hv.clientWidth;HH=hv.clientHeight;if(!HW||!HH)return;hv.width=HW*dpr;hv.height=HH*dpr;hc.setTransform(dpr,0,0,dpr,0,0);syncLive();kick()}
 new ResizeObserver(resize).observe(hv);
 new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible)kick()}).observe(hv);
 function layoutHero(){
@@ -955,6 +1043,7 @@ function syncLive(bump){
 let skyFrom=null,skyTo=null,skyMix=1;
 function kick(){if(!running&&visible&&HW){running=true;requestAnimationFrame(frame)}}
 function frame(now){
+  if(!HW||!HH){running=false;return}
   const t=(now-t0)/1000,c=hc,calm=RM.matches;let moving=false;
   if(bgTo){bgNow=bgNow.map((v,i)=>{const n=v+(bgTo[i]-v)*(calm?1:.05);if(Math.abs(bgTo[i]-n)>.4)moving=true;return n})}
   if(skyTo){if(skyMix<1){skyMix=Math.min(1,skyMix+.02);moving=true}if(skyMix<1)drawSky(c,HW,HH,skyFrom,t,7);drawSky(c,HW,HH,skyTo,calm?0:t,7,skyMix<1?skyMix:1);if(dark()){c.fillStyle='rgba(5,8,20,.35)';c.fillRect(0,0,HW,HH)}}
@@ -1089,9 +1178,9 @@ function renderMonth(){
 }
 new ResizeObserver(()=>renderMonth()).observe(mCv);
 function renderSettings(){$('start').value=S.start;$('goal').value=String(S.goal);$('name').value=S.name}
-function refresh(bump){syncLive(bump);renderDay();renderAlbum();renderMonth();renderTracker();renderJournal();renderReel();drawCardSoon()}
-function go(d){sel=d;month=d.slice(0,7);newCheck=false;refresh()}
-function upd(fn){const r={...rec(sel)};fn(r);days[sel]=r;saveDay(sel)}
+function refresh(bump){syncLive(bump);renderDay();if(typeof renderSteps==='function'&&$('steps').children.length)renderSteps();renderAlbum();renderMonth();renderTracker();renderJournal();renderReel();drawCardSoon()}
+function go(d){sel=d;month=d.slice(0,7);newCheck=false;if(typeof firstOpen==='function'){step=firstOpen(d);stepDir=1}refresh()}
+function upd(fn){const r={...rec(sel)};fn(r);days[sel]=r;saveDay(sel);if(typeof renderSteps==='function'&&$('steps').children.length)setTimeout(()=>document.querySelectorAll('#steps button').forEach((b,i)=>b.classList.toggle('done',stepDone(i+1))),0)}
 let markBefore=null;
 function toggle(id){
   markBefore=markBefore||markState();const tb=tierOf(sel);
@@ -1519,6 +1608,49 @@ drawLogo($('navLogo').getContext('2d'),4,8,80,'#fff',true);
 
 renderSettings();refresh();
 setTimeout(()=>{if(rec(TODAY()).card==null&&!mSkipped)(function w(){document.documentElement.classList.contains('kw-in')?openMorning():setTimeout(w,800)})()},900);
+
+/* ---------- daily flow: one step at a time ---------- */
+const STEPS=[['เช้า','การ์ดเช้านี้','เปิดการ์ดหนึ่งใบเพื่อตั้งใจกับวันนี้'],['อารมณ์','ตอนนี้รู้สึกยังไง','เลือกอารมณ์ แล้วลงลึกว่าเป็นความรู้สึกแบบไหน'],['กิจกรรม','ทำอะไรไปบ้าง','ติ๊กที่ทำแล้ว กดดินสอเพื่อจด กดกล้องเพื่อถ่ายรูป'],['บันทึก','สามบรรทัดของวันนี้','เลือกสำนวนที่ชอบ หรือเขียนเองก็ได้'],['เก็บวัน','เก็บวันนี้ไว้','ตัด vlog บันทึกการ์ด แล้วแชร์']];
+let step=1,stepDir=1;
+const stepDone=(k,d=sel)=>{const r=rec(d);return k===1?r.card!=null:k===2?checksOf(d).length>0:k===3?doneOf(d).length>0:k===4?!!((r.note||'').trim()||(r.mine||'').trim()||Array.isArray(r.story)):(r.media||[]).length>0};
+const firstOpen=d=>{for(let k=d===TODAY()?1:2;k<=4;k++)if(!stepDone(k,d))return k;return 5};
+function renderSteps(){
+  $('steps').replaceChildren(...STEPS.map(([l],i)=>{const k=i+1,li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=l;if(stepDone(k))b.classList.add('done');if(k===step)b.setAttribute('aria-current','step');b.setAttribute('aria-label','ขั้นที่ '+k+' '+l+(stepDone(k)?' (ทำแล้ว)':''));b.onclick=()=>setStep(k);li.append(b);return li}));
+  const[,t,h]=STEPS[step-1],isT=sel===TODAY();$('stTitle').textContent=step===2&&!isT?'วันนั้นรู้สึกยังไง':step===3&&!isT?'วันนั้นทำอะไรไปบ้าง':step===4&&!isT?'สามบรรทัดของวันนั้น':t;$('stHint').textContent=h;
+  document.querySelectorAll('.stp').forEach(x=>{const on=+x.dataset.s===step;x.classList.toggle('on',on);x.classList.toggle('back',on&&stepDir<0)});
+  $('stBack').hidden=step<=1;
+  $('stNext').textContent=step<5?'ถัดไป · '+STEPS[step][0]+' ›':'เสร็จสำหรับวันนี้ ✓';
+  if(step===1)renderStepCard();
+}
+function setStep(k){stepDir=k>=step?1:-1;step=Math.max(1,Math.min(5,k));renderSteps();const p=document.querySelector('.panel');if(innerWidth>760)p.scrollTop=0;else{const y=p.getBoundingClientRect().top+scrollY-12;if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:RM.matches?'auto':'smooth'})}}
+function renderStepCard(){
+  const box=$('stCard'),r=rec(sel),isT=sel===TODAY();box.replaceChildren();
+  if(r.card!=null){const w=document.createElement('div');w.className='mcard';const el=buildCard(r.card,true);el.removeAttribute('tabindex');el.removeAttribute('role');w.append(el);if(isT){const b=document.createElement('button');b.type='button';b.className='btn o sm';b.textContent='ดูการ์ดเต็มจอ';b.onclick=openMorning;w.append(b)}box.append(w);return}
+  if(!isT){const p=document.createElement('p');p.className='sthint';p.textContent='วันนั้นไม่ได้เปิดการ์ด ไปขั้นถัดไปได้เลย';box.append(p);return}
+  const c=document.createElement('button');c.type='button';c.className='cta';c.innerHTML='เปิดการ์ดเช้านี้<small>สุ่มจาก '+DECK.length+' ใบ · ใช้เวลาไม่ถึงนาที</small>';c.onclick=openMorning;box.append(c);
+}
+function showTab(t){
+  document.body.classList.remove('t-today','t-mood','t-book','t-sum');document.body.classList.add('t-'+t);
+  document.querySelectorAll('#tabbar button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  scrollTo({top:0});
+  if(t==='mood')renderTracker();if(t==='book'){renderJournal();renderAlbum()}if(t==='sum')renderMonth();if(t==='today')kick();
+}
+(function setupFlow(){
+  /* move the day's writing and keeping tools into their steps */
+  const s4=$('st4'),s5=$('st5');
+  [$('story'),$('qNew').parentElement,$('aiNote'),document.querySelector('label[for="note"]'),$('note'),document.querySelector('label[for="mine"]'),$('mine')].forEach(x=>x&&s4.append(x));
+  const vh=document.querySelector('#vlog .vhead');if(vh)s5.append(vh,$('vSub'),$('reel'));
+  const cs=document.querySelector('#share .cardside');if(cs)s5.append(cs);
+  const dn=document.createElement('div');dn.className='donebox';dn.id='doneBox';dn.hidden=true;s5.append(dn);
+  const det=document.querySelector('#share details');if(det)document.querySelector('#month .wrap').append(det);
+  document.querySelector('.panel').append($('status'));
+  $('stBack').onclick=()=>setStep(step-1);
+  $('stNext').onclick=()=>{if(step<5){setStep(step+1);return}const n=Math.max(0,dayN(sel)),b=$('doneBox');b.hidden=false;b.replaceChildren();const t=document.createElement('b');t.textContent='เก็บวันที่ '+n+' เรียบร้อย';const p=document.createElement('p');p.textContent=sel===TODAY()?'พรุ่งนี้เช้ามาเปิดการ์ดใบใหม่กันนะ':'บันทึกของวันนั้นครบแล้ว';b.append(t,p);b.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'nearest'})};
+  document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+  const after=()=>{renderSteps();if(rec(TODAY()).card!=null&&sel===TODAY()&&step===1)setStep(2)};
+  $('mStart').addEventListener('click',after);$('mSkip').addEventListener('click',()=>{if(sel===TODAY()&&step===1)setStep(2)});
+  document.body.classList.add('t-today');step=firstOpen(sel);renderSteps();
+})();
 if(document.fonts)Promise.all(['700 60px Anuphan','500 30px Anuphan','700 60px "Josefin Sans"'].map(f=>document.fonts.load(f))).then(()=>{bmCache.clear();drawCard();renderMonth();renderAlbum();kick()}).catch(()=>{});
 }
 </script>

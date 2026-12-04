@@ -87,7 +87,7 @@ html.kw-in .login{opacity:0;visibility:hidden;pointer-events:none}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&family=Sriracha&family=Kanit:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+Thai:wght@400;500&family=Josefin+Sans:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&family=Sriracha&family=Kanit:wght@200;300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+Thai:wght@400;500&family=Josefin+Sans:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet, warm, collectible; a little postal ceremony each day
    IDEA: a stamp diary; every day with a tick is issued as one unique stamp, stacked into the week's pile
@@ -483,6 +483,36 @@ span.bt{display:inline-block!important;white-space:nowrap!important}
 .face.back .holo{opacity:calc(.04 + var(--hp,0)*.22)}
 .front .holo{opacity:calc(.16 + var(--hp,0)*.7)}
 .fc:not(.spin) .holo{opacity:.08}
+
+/* ---------- card front: scrapbook — grid table, stacked paper, clips, highlights ---------- */
+.front.scrap{padding:0;display:block;color:#1d1b22;font-family:Kanit,Anuphan,sans-serif;
+  background:linear-gradient(#ffffff38 1px,transparent 1px) 0 0/7.6cqw 7.6cqw,linear-gradient(90deg,#ffffff38 1px,transparent 1px) 0 0/7.6cqw 7.6cqw,var(--tb)}
+.sc-sheet{position:absolute;left:11cqw;right:11cqw;top:15cqw;bottom:15cqw;background:#fdfdfb;border-radius:1.6cqw;box-shadow:0 1cqw 3cqw #0003}
+.sc-sheet.a{transform:rotate(calc(var(--tilt2) + 3deg)) translate(2cqw,1cqw)}
+.sc-sheet.b{transform:rotate(calc(var(--tilt2) - 4deg)) translate(-2.5cqw,2cqw);background:#f3f2ee}
+.sc-paper{position:absolute;left:10cqw;right:10cqw;top:13cqw;bottom:13cqw;border-radius:1.8cqw;transform:rotate(var(--tilt));
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(170deg,#fbf9f4,#f1ece2);box-shadow:0 1.4cqw 4cqw #0000004d,inset 0 0 0 .25cqw #ffffff80;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12cqw 7cqw 16cqw}
+.sc-oval{position:absolute;left:6cqw;top:8cqw;font:500 3.2cqw/1.25 Kanit,sans-serif;padding:1.6cqw 3.2cqw;border:.35cqw solid var(--st);border-radius:50%;transform:rotate(-6deg);max-width:42cqw;color:#1d1b22}
+.front.scrap b{margin:0;font-weight:800!important;font-family:Kanit,sans-serif!important;line-height:1.08;letter-spacing:-.02em;color:#1d1b22;text-shadow:none!important}
+.front.scrap b>span{display:block;white-space:nowrap;width:max-content;margin:0 auto;padding:0 1.2cqw}
+.front.scrap b>span .bt{padding:0;margin:0;width:auto}
+.front.scrap b .hl1{position:relative;background:var(--hl);outline:.3cqw solid var(--st);outline-offset:0}
+.front.scrap b .hl2{position:relative;background:color-mix(in srgb,var(--tb) 70%,#fff)}
+.front.scrap b .hl1::before,.front.scrap b .hl1::after,.front.scrap b .hl2::before,.front.scrap b .hl2::after{content:"";position:absolute;width:1.9cqw;height:1.9cqw;border-radius:50%;background:var(--st)}
+.front.scrap b .hl1::before{left:-1cqw;top:-1cqw}.front.scrap b .hl1::after{right:-1cqw;bottom:-1cqw}
+.front.scrap b .hl2::before{left:-1cqw;top:20%;background:var(--tb)}.front.scrap b .hl2::after{right:-1cqw;bottom:-1cqw;background:var(--tb)}
+.front.scrap em{position:static!important;margin:4.5cqw 0 0;font:400 3.1cqw/1.45 Kanit,sans-serif!important;color:#4a4652;opacity:1;background:none;max-width:92%}
+.front.scrap .sc-tape{position:absolute!important;left:50%;bottom:6cqw;translate:-50% 0;rotate:-2deg;background:#d9cdb8cc;padding:1.6cqw 4cqw;font:500 2.7cqw/1 Kanit,sans-serif!important;color:#3b3530;letter-spacing:.06em;opacity:1;white-space:nowrap;box-shadow:0 .3cqw .8cqw #0002;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 1.2cqw calc(100% - 1.2cqw),transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 1.2cqw calc(100% - 1.2cqw),transparent 100%)}
+.sc-deco{position:absolute;inset:0;pointer-events:none}
+.sc-clip{position:absolute;left:12cqw;top:5cqw;width:7cqw;transform:rotate(-14deg);filter:drop-shadow(.3cqw .6cqw .4cqw #0005)}
+.sc-tape2{position:absolute;left:38cqw;top:9cqw;width:24cqw;height:6cqw;background:color-mix(in srgb,var(--hl) 80%,#fff);opacity:.85;transform:rotate(-4deg);box-shadow:0 .3cqw .8cqw #0002}
+.sc-binder{position:absolute;right:3cqw;top:52%;width:13cqw;filter:drop-shadow(.3cqw .6cqw .5cqw #0006)}
+.sc-stk{position:absolute;left:14cqw;bottom:22cqw;width:9cqw;transform:rotate(-12deg);filter:drop-shadow(.2cqw .4cqw .3cqw #0003)}
+.sc-dot{position:absolute;width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--st)}
+.sc-dot.d1{right:15cqw;top:20cqw}.sc-dot.d2{left:18cqw;top:48%;background:var(--tb);box-shadow:0 0 0 .5cqw #fff}
+.front.scrap .holo{mix-blend-mode:soft-light}
 </style>
 </head>
 <body>
@@ -1607,9 +1637,18 @@ function buildCard(i,flipped){
   const el=document.createElement('div');el.className='fc'+(flipped?' flip chosen':'');el.tabIndex=0;el.setAttribute('role','button');el.style.setProperty('--tint',tint);
   const inn=document.createElement('div');inn.className='in';
   const back=document.createElement('div');back.className='face back';back.classList.add('glass');back.innerHTML='<i class="orb3 bko" data-shape="ring"></i><span class="bw">เก็บวัน</span><i class="holo"></i>';
-  const front=document.createElement('div');front.className='face front mesh';meshVars(front,CAT_MESH[cat]||CAT_MESH['โฟกัส']);front.style.setProperty('--ba',(110+hash('f'+i)%40)+'deg');{const fl=CAT_FLAT[cat]||CAT_FLAT['โฟกัส'];front.style.setProperty('--flat',fl[0]);front.style.setProperty('--ft',fl[1])}
-  const b=document.createElement('b');{const cl=q.split(' ').filter(Boolean),len=x=>x.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g,'').length,n=Math.max(...cl.map(len));b.style.fontSize=Math.max(4.6,Math.min(6.6,88/n)).toFixed(2)+'cqw';cl.forEach(x=>{const sp=document.createElement('span');sp.textContent=x;b.append(sp)})}const em=document.createElement('em');em.textContent='ลองทำวันนี้ · '+act;const ft=document.createElement('i');ft.className='fb';ft.textContent=String(i+1).padStart(3,'0')+' / '+DECK.length;
-  front.append(b,em,ft);{const h=document.createElement('i');h.className='holo';front.append(h)}inn.append(back,front);el.append(inn);el.setAttribute('aria-label',flipped?'การ์ด'+cat+': '+q:'การ์ดคว่ำ กดเพื่อเปิด');return el;
+  const front=document.createElement('div');front.className='face front scrap';
+  {const PR=[["#FF5A1F", "#CFC8FF", "#6B4BFF"], ["#FFD200", "#CDBBFF", "#7A3CFF"], ["#2F5BFF", "#FFC79A", "#FF6A1F"], ["#8E6BFF", "#FFE76A", "#FFB800"], ["#00B67A", "#FFB3CF", "#FF3D7F"], ["#FF6FA8", "#C2F27A", "#16A35F"], ["#FFA62B", "#A9C9FF", "#2F5BFF"], ["#B5EE2E", "#F1B2FF", "#B026FF"], ["#FF3B4E", "#9EF2D6", "#00A07E"], ["#13896A", "#FFB4AA", "#FF4B3E"], ["#7A2CFF", "#FFE45C", "#FFB300"], ["#30B4EA", "#FFC9A0", "#FF6E1F"]],pr=PR[hash('p'+i)%PR.length],v=hash('v'+i);front.style.setProperty('--tb',pr[0]);front.style.setProperty('--hl',pr[1]);front.style.setProperty('--st',pr[2]);front.style.setProperty('--tilt',((v%7)-3)*.6+'deg');front.style.setProperty('--tilt2',((v%5)-2)*1.6+'deg');
+  const sh1=document.createElement('i');sh1.className='sc-sheet a';const sh2=document.createElement('i');sh2.className='sc-sheet b';
+  const pa=document.createElement('div');pa.className='sc-paper';
+  const ov=document.createElement('span');ov.className='sc-oval';ov.textContent=cat;
+  const b=document.createElement('b');{const cl=q.split(' ').filter(Boolean),len=x=>x.replace(/[ัิ-ฺ็-๎]/g,'').length,n=Math.max(...cl.map(len));b.style.fontSize=Math.max(5.6,Math.min(9.6,96/n)).toFixed(2)+'cqw';const h1=v%cl.length,h2=cl.length>1?(h1+1+(v>>3)%(cl.length-1))%cl.length:-1;cl.forEach((x,k)=>{const sp=document.createElement('span');sp.textContent=x;if(k===h1)sp.className='hl1';else if(k===h2)sp.className='hl2';b.append(sp)})}
+  const em=document.createElement('em');em.textContent='ลองทำวันนี้ · '+act;
+  const ft=document.createElement('i');ft.className='fb sc-tape';ft.textContent='No. '+String(i+1).padStart(3,'0')+' / '+DECK.length+' · เก็บวัน';
+  pa.append(ov,b,em,ft);
+  const deco=document.createElement('div');deco.className='sc-deco';deco.innerHTML=(v%2?"<svg class='sc-clip' viewBox='0 0 40 100' aria-hidden='true'><path d='M28 30V78a10 10 0 0 1-20 0V18a7 7 0 0 1 14 0v56a3.5 3.5 0 0 1-7 0V30' fill='none' stroke='url(#scm)' stroke-width='3.2' stroke-linecap='round'/><defs><linearGradient id='scm' x1='0' x2='1'><stop offset='0' stop-color='#8d8f96'/><stop offset='.5' stop-color='#f4f5f7'/><stop offset='1' stop-color='#7c7e85'/></linearGradient></defs></svg>":'<i class="sc-tape2"></i>')+(v%3!==0?"<svg class='sc-binder' viewBox='0 0 60 70' aria-hidden='true'><path d='M6 16h30v38H6z' fill='#2a2a2e'/><path d='M8 18h26v34H8z' fill='#4a4a52'/><path d='M36 22C52 14 58 22 50 30M36 48c16 8 22 0 14-8' fill='none' stroke='#cfd1d6' stroke-width='3' stroke-linecap='round'/></svg>":'')+["<svg class='sc-stk' viewBox='0 0 40 40' aria-hidden='true'><path d='M8 4h24v32l-12-9-12 9z' fill='var(--st)'/></svg>", "<svg class='sc-stk' viewBox='0 0 40 40' aria-hidden='true'><path d='M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z' fill='var(--st)'/></svg>", "<svg class='sc-stk' viewBox='0 0 40 40' aria-hidden='true'><path d='M20 35S4 25 4 14a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 21-16 21z' fill='var(--st)'/></svg>", "<svg class='sc-stk' viewBox='0 0 40 40' aria-hidden='true'><path d='M5 12h11l4 4h15v18H5z' fill='var(--st)'/><path d='M27 22l8 6-4 1 2 4-2 1-2-4-3 2z' fill='#fff' stroke='#111' stroke-width='1'/></svg>"][v%4]+'<i class="sc-dot d1"></i><i class="sc-dot d2"></i>';
+  front.append(sh2,sh1,pa,deco)}
+  {const h=document.createElement('i');h.className='holo';front.append(h)}inn.append(back,front);el.append(inn);el.setAttribute('aria-label',flipped?'การ์ด'+cat+': '+q:'การ์ดคว่ำ กดเพื่อเปิด');return el;
 }
 function bigScale(el){return 1}
 function bigW(){const D=$('deck'),h=(D&&D.clientHeight)||innerHeight*.6;return Math.round(Math.max(180,Math.min(h*.9/1.6,innerWidth*.84,420)))}

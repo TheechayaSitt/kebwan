@@ -398,7 +398,7 @@ span.bt{display:inline-block!important;white-space:nowrap!important}
 @keyframes pour{from{clip-path:inset(0 0 100% 0 round 18px);opacity:.3;filter:blur(6px)}to{clip-path:inset(0 0 0 0 round 18px)}}
 /* scroll reveal */
 .rv{opacity:0;filter:blur(12px);transform:translateY(18px) scale(.985);transition:opacity .8s var(--glide),filter .8s var(--glide),transform .9s var(--fluid)}
-.rv.in{opacity:1;filter:none;transform:none}
+.rv.rvin{opacity:1;filter:none;transform:none}
 /* toast grows out of a dot */
 .toast.on{animation:toastIn .8s var(--fluid)}
 @keyframes toastIn{0%{clip-path:inset(0 calc(50% - 24px) round 999px);filter:blur(6px)}100%{clip-path:inset(0 0 round 999px)}}
@@ -1884,7 +1884,7 @@ const LQ='.btn,.mbtn,.md,.fe,.hb,.cta,.addck,.chip,.tabbar button,.seg button,.j
 document.addEventListener('pointerdown',e=>{if(RM.matches)return;const b=e.target.closest(LQ);if(!b||b.disabled)return;b.classList.add('lqh');const r=b.getBoundingClientRect(),rs=Math.hypot(r.width,r.height)*2.2,d=document.createElement('i');d.className='rip';d.style.setProperty('--rs',rs+'px');d.style.setProperty('--rx',(e.clientX-r.left)+'px');d.style.setProperty('--ry',(e.clientY-r.top)+'px');b.append(d);setTimeout(()=>d.remove(),800);
   if(b.matches('.emo .md'))fillAt=((e.clientX-r.left)/r.width*100).toFixed(0)+'%'},{passive:true});
 var fillAt=fillAt||'50%',fillK=fillK||null,pourId=pourId||null;
-const RIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');RIO.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+const RIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('rvin');RIO.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
 function revealScan(root=document){if(!RIO||RM.matches)return;root.querySelectorAll('.mtcard,.je,.book,.jempty,#month .wrap>*,#album .wrap>*,.tb2').forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('rv');RIO.observe(el)})}
 /* ---------- daily flow: one step at a time ---------- */
 const STEPS=[['เช้า','การ์ดเช้านี้','เปิดการ์ดหนึ่งใบเพื่อตั้งใจกับวันนี้'],['อารมณ์','ตอนนี้รู้สึกยังไง','เลือกอารมณ์ แล้วลงลึกว่าเป็นความรู้สึกแบบไหน'],['กิจกรรม','ทำอะไรไปบ้าง','ติ๊กที่ทำแล้ว กดดินสอเพื่อจด กดกล้องเพื่อถ่ายรูป'],['บันทึก','สามบรรทัดของวันนี้','เลือกสำนวนที่ชอบ หรือเขียนเองก็ได้'],['เก็บวัน','เก็บวันนี้ไว้','ตัด vlog บันทึกการ์ด แล้วแชร์']];

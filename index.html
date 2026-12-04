@@ -318,6 +318,61 @@ body.t-mood>section.band:not(#moodtr),body.t-book>section.band:not(#journal):not
 
 .stp #mzLbl{display:none}
 #stBack[hidden]{display:none}
+
+/* ---------- fluid motion ---------- */
+@property --hole{syntax:'<number>';inherits:false;initial-value:0}
+@property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--fluid:cubic-bezier(.34,1.4,.5,1);--glide:cubic-bezier(.2,.8,.2,1)}
+.orb3{--w:34px;--h:34px;--r:999px;--hole:56;display:block;flex:none;width:var(--w);height:var(--h);border-radius:var(--r);
+  background:conic-gradient(from var(--spin),#ffffff,#ffe2c4 22%,#ffc08a 34%,#e9d5ff 52%,#c9b7ff 64%,#ffffff 80%);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(var(--hole)*1%),#000 calc(var(--hole)*1% + 3%));mask:radial-gradient(closest-side,transparent calc(var(--hole)*1%),#000 calc(var(--hole)*1% + 3%));
+  filter:drop-shadow(0 0 6px #ffd6b080) drop-shadow(0 0 16px #c9b7ff66);
+  transition:width .75s var(--fluid),height .75s var(--fluid),border-radius .75s var(--fluid),--hole .6s var(--glide),transform .75s var(--fluid);
+  animation:orbSpin 6s linear infinite}
+@keyframes orbSpin{to{--spin:360deg}}
+.orb3[data-shape=ring]{--hole:56}
+.orb3[data-shape=pill]{--w:12px;--h:38px;--hole:0}
+.orb3[data-shape=dot]{--w:14px;--h:14px;--hole:0}
+.orb3[data-shape=drop]{--w:30px;--h:40px;--r:50% 50% 50% 50% / 62% 62% 38% 38%;--hole:0}
+.orb3.big{--w:96px;--h:96px}
+.orb3.big[data-shape=pill]{--w:20px;--h:92px}
+.orb3.big[data-shape=drop]{--w:82px;--h:112px}
+.orb3.big[data-shape=dot]{--w:22px;--h:22px}
+.sthead{display:flex;align-items:center;gap:14px}
+.sthead .orb3{--w:30px;--h:30px}
+.sthead .orb3[data-shape=pill]{--w:10px;--h:34px}
+/* blur-in type, one grapheme at a time */
+.bt{display:inline-block;white-space:nowrap}
+.bt i{display:inline-block;font-style:normal;animation:btIn .62s var(--glide) both;animation-delay:calc(var(--k)*28ms + var(--d0,0ms))}
+@keyframes btIn{from{opacity:0;filter:blur(10px);transform:translateY(.18em) scale(.96)}}
+/* staggered reveal of a block's children */
+.flin>*{animation:flIn .7s var(--glide) both;animation-delay:calc(var(--k,0)*55ms + 60ms)}
+@keyframes flIn{from{opacity:0;filter:blur(12px);transform:translateY(12px) scale(.985)}}
+.stp.on,.stp.on.back{animation:none}
+/* buttons feel liquid */
+.btn,.mbtn,.md,.fe,.cta,.tabbar button,.steps button{transition:transform .5s var(--fluid),background .3s,color .3s,box-shadow .3s}
+.btn:active,.mbtn:active,.md:active,.fe:active,.cta:active{transform:scale(.94,.9)}
+/* the liquid tab indicator */
+.tabbar{position:fixed}
+.tabbar button[aria-current=page]{background:transparent;color:#fff}
+.tabbar button{position:relative;z-index:1}
+.tabblob{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:var(--ink);transition:transform .7s var(--fluid),width .7s var(--fluid)}
+.tabblob.go{animation:blobSquish .7s var(--glide)}
+@keyframes blobSquish{40%{scale:1.12 .82}}
+/* intro: orb drops, rings, types a greeting, then opens into the day */
+.intro{position:fixed;inset:0;z-index:90;background:#07070c;display:grid;place-items:center;color:#fff;clip-path:circle(150% at 50% 46%);transition:clip-path .9s cubic-bezier(.7,0,.25,1)}
+.intro[hidden]{display:none}
+.intro.open{clip-path:circle(0% at 50% 46%)}
+.intro .orb3{position:absolute;left:50%;top:46%;translate:-50% -50%}
+.intro.typing .orb3{translate:calc(-50% + var(--tx,0px)) -50%}
+.intxt{position:absolute;left:0;right:0;top:46%;translate:0 -50%;margin:0;text-align:center;font:500 clamp(34px,9vw,64px)/1.1 Kanit,Anuphan,sans-serif;letter-spacing:-.01em;padding-right:var(--pad,0px)}
+.intxt.out .bt i{animation:btOut .5s var(--glide) both;animation-delay:calc((var(--n) - var(--k))*18ms)}
+@keyframes btOut{to{opacity:0;filter:blur(12px);transform:translateY(-.1em)}}
+@media (prefers-reduced-motion:reduce){.orb3{animation:none;transition:none}.bt i,.flin>*{animation:none}.intro{display:none}}
+
+.front b span .bt,.front.mesh b .bt{display:inline-block;white-space:nowrap}
+
+span.bt{display:inline-block!important;white-space:nowrap!important}
 </style>
 </head>
 <body>
@@ -337,6 +392,7 @@ body.t-mood>section.band:not(#moodtr),body.t-book>section.band:not(#journal):not
     <p class="lg-legal">การเข้าสู่ระบบถือว่าคุณยอมรับ <a href="terms.html">ข้อกำหนดการใช้งาน</a> และ <a href="privacy.html">นโยบายความเป็นส่วนตัว</a><br>เราใช้แค่ชื่อ รูปโปรไฟล์ และอีเมล เพื่อเก็บบันทึกไว้ในบัญชีของคุณ ไม่โพสต์อะไรแทนคุณ</p>
   </div>
 </div>
+<div class="intro" id="intro" aria-hidden="true"><i class="orb3 big" id="inOrb" data-shape="drop"></i><p class="intxt" id="inTxt"></p></div>
 
 <style>
 .hero{position:relative;height:clamp(660px,92vh,820px);overflow:hidden}
@@ -425,7 +481,7 @@ body.t-mood>section.band:not(#moodtr),body.t-book>section.band:not(#journal):not
       <button class="ib" id="next" aria-label="วันถัดไป">›</button>
     </div>
     <ol class="steps" id="steps"></ol>
-    <div class="sthead"><h3 id="stTitle"></h3><p id="stHint"></p></div>
+    <div class="sthead"><i class="orb3" id="stOrb" data-shape="ring" aria-hidden="true"></i><div><h3 id="stTitle"></h3><p id="stHint"></p></div></div>
     <div class="stp" data-s="1" id="st1"><div id="stCard"></div></div>
     <div class="stp" data-s="2" id="st2">
     <p class="lbl" id="mzLbl">ตอนนี้รู้สึกยังไง</p>
@@ -525,7 +581,7 @@ label.btn{display:inline-flex;align-items:center}
 .glow{animation:glow 1.8s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 0 8px #ffffff40}}
 </style>
-<nav class="tabbar" id="tabbar" aria-label="เมนูหลัก">
+<nav class="tabbar" id="tabbar" aria-label="เมนูหลัก"><i class="tabblob" id="tabBlob" aria-hidden="true"></i>
   <button type="button" data-t="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>วันนี้</button>
   <button type="button" data-t="mood"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>อารมณ์</button>
   <button type="button" data-t="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.8 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 .3-2.5-1.8-5.5-1.8-8-.3z"/><path d="M12 5.8v13.5"/></svg>สมุด</button>
@@ -1123,7 +1179,7 @@ const card=$('cardCv');let craf=0;
 const drawCard=()=>{const c=card.getContext('2d');view==='day'?dayCard(c,sel):monthCard(c,month)};
 const drawCardSoon=()=>{cancelAnimationFrame(craf);craf=requestAnimationFrame(drawCard)};
 const status=t=>{$('status').textContent=t};
-function setStory(fade){const el=$('story'),put=()=>{el.replaceChildren(...storyOf(sel).map(l=>{const s=document.createElement('span');s.textContent=l;return s}))};if(fade&&!RM.matches){el.style.opacity=0;setTimeout(()=>{put();el.style.opacity=1},250)}else put()}
+function setStory(fade){const el=$('story'),put=anim=>{let d=0;el.replaceChildren(...storyOf(sel).map(l=>{const s=document.createElement('span');if(anim){const n=blurType(s,l,d);d+=n*28+120}else s.textContent=l;return s}))};if(fade&&!RM.matches){put(true)}else put(false)}
 function heads(){
   const t=TODAY(),dn=Math.max(0,Math.min(dayN(t),S.goal));
   $('bigN').replaceChildren(String(dn));const sm=document.createElement('small');sm.textContent='/'+S.goal+' วัน · ติดกัน '+streakAt(t)+' วัน';$('bigN').append(sm);
@@ -1148,7 +1204,7 @@ function renderDay(){
       li.append(top,wd,fl);L.append(li)});
     const li=document.createElement('li');li.className='addrow';const inp=document.createElement('input');inp.placeholder='เพิ่มรายการประจำ เช่น นั่งสมาธิ';inp.maxLength=40;const b=document.createElement('button');b.className='btn dk';b.textContent='เพิ่ม';const go=()=>{const v=inp.value.trim();if(!v)return;if(S.habits.length>=12){status('ใส่ได้สูงสุด 12 รายการ');return}S.habits.push({id:'h'+Date.now().toString(36),name:v});specCache.clear();bmCache.clear();saveSettings();refresh();setTimeout(()=>{const n=document.querySelector('.addrow input');n&&n.focus()},0)};b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};li.append(inp,b);L.append(li);
   } else {
-    HB(sel).forEach(hb=>L.append(habitRow(hb,done)));
+    HB(sel).forEach((hb,k)=>{const r=habitRow(hb,done);r.style.setProperty('--k',k);L.append(r)});
     if(!HB(sel).length){const li=document.createElement('li');li.className='empty';li.textContent=S.habits.length?'วันนี้ไม่มีรายการประจำ เพิ่มสิ่งที่อยากทำวันนี้ได้ด้านล่าง':'ยังไม่มีรายการ กด “แก้ไขรายการประจำ” หรือเพิ่มสิ่งที่ทำวันนี้';L.append(li)}
     const rest=restOf(sel);if(rest.length){const li=document.createElement('li');li.className='rest';const t=document.createElement('span');t.textContent=(sel===TODAY()?'วันนี้':'วันนั้น')+'พัก:';li.append(t);rest.forEach(h=>{const b=document.createElement('button');b.type='button';b.textContent='+ '+h.name;b.setAttribute('aria-label','เพิ่ม '+h.name+' กลับเข้ารายการวันนี้');b.onclick=()=>{upd(r=>{r.skip=(r.skip||[]).filter(z=>z!==h.id);if(!onDay(h,sel))r.plus=[...(r.plus||[]),h.id]});dayChanged()};li.append(b)});L.append(li)}
     const li=document.createElement('li');li.className='addrow day';const inp=document.createElement('input');inp.placeholder=sel===TODAY()?'+ เพิ่มสิ่งที่ทำเฉพาะวันนี้':'+ เพิ่มสิ่งที่ทำเฉพาะวันนั้น';inp.maxLength=40;inp.setAttribute('aria-label','เพิ่มรายการเฉพาะวันนี้');const b=document.createElement('button');b.className='btn dk';b.textContent='เพิ่ม';
@@ -1451,7 +1507,7 @@ function openMorning(){
   else{const N=innerWidth<520?9:innerWidth<900?11:13;$('mTitle2').textContent='เลือกการ์ดของเช้านี้';$('mHint').textContent='สุ่มมา '+N+' ใบจากทั้งหมด '+DECK.length+' ใบ · เลือกใบที่ดึงดูดใจที่สุด';$('mStart').hidden=true;$('mSkip').hidden=false;$('mShuf').hidden=false;
     const pick5=deckFor(t,N,mShuf),cw=Math.min(170,Math.max(104,innerWidth*.15)),span=Math.min(64,8+N*4.4),R=Math.min(Math.max(innerWidth*.55,cw*4.2),(Math.min(innerWidth,1200)/2-cw*1.05-6)/Math.sin(span/2*Math.PI/180));pick5.forEach((i,k)=>{const el=buildCard(i,false);const o=k-(pick5.length-1)/2,a=(o/((pick5.length-1)/2||1))*span/2*Math.PI/180;el.style.setProperty('--i',k);el.style.setProperty('--x',(Math.sin(a)*R).toFixed(1)+'px');el.style.setProperty('--r',(a*180/Math.PI).toFixed(2)+'deg');el.style.setProperty('--y',((1-Math.cos(a))*R+10).toFixed(1)+'px');el.style.zIndex=20+k;
       const pick=()=>{if(rec(t).card!=null)return;days[t]={...rec(t),card:i};saveDay(t);el.style.zIndex=20;
-        D.querySelectorAll('.fc').forEach(o=>{if(o!==el)o.classList.add('gone')});$('mShuf').hidden=true;el.style.zIndex=60;el.style.setProperty('--x','0px');el.style.setProperty('--r','0deg');$('mCount').textContent='เปิดไปแล้ว '+openedCount()+' / '+DECK.length+' ใบ';el.style.animation='none';el.classList.add('chosen');el.style.setProperty('--y','0px');el.style.setProperty('--s',bigScale(el));setTimeout(()=>el.classList.add('flip'),RM.matches?0:120);el.setAttribute('aria-label','การ์ด'+DECK[i][0]+': '+DECK[i][1]);
+        D.querySelectorAll('.fc').forEach(o=>{if(o!==el)o.classList.add('gone')});$('mShuf').hidden=true;el.style.zIndex=60;el.style.setProperty('--x','0px');el.style.setProperty('--r','0deg');$('mCount').textContent='เปิดไปแล้ว '+openedCount()+' / '+DECK.length+' ใบ';el.style.animation='none';el.classList.add('chosen');el.style.setProperty('--y','0px');el.style.setProperty('--s',bigScale(el));setTimeout(()=>el.classList.add('flip'),RM.matches?0:120);if(!RM.matches)setTimeout(()=>{const b=el.querySelector('.front b');if(b){[...b.children].reduce((d,sp)=>{const n=blurType(sp,sp.textContent,d);return d+n*28+80},0)}},620);el.setAttribute('aria-label','การ์ด'+DECK[i][0]+': '+DECK[i][1]);
         $('mTitle2').textContent='การ์ด'+DECK[i][0];$('mHint').textContent='';setTimeout(()=>{$('mStart').hidden=false;$('mSkip').hidden=true;$('mStart').focus()},RM.matches?0:1300)};
       el.onclick=pick;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};D.append(el)})}
   $('mCount').textContent='เปิดไปแล้ว '+openedCount()+' / '+DECK.length+' ใบ';
@@ -1618,6 +1674,32 @@ drawLogo($('navLogo').getContext('2d'),4,8,80,'#fff',true);
 renderSettings();refresh();
 setTimeout(()=>{if(rec(TODAY()).card==null&&!mSkipped)(function w(){document.documentElement.classList.contains('kw-in')?openMorning():setTimeout(w,800)})()},900);
 
+
+/* ---------- fluid motion helpers ---------- */
+const SEG=(()=>{try{const w=new Intl.Segmenter('th',{granularity:'word'}),g=new Intl.Segmenter('th',{granularity:'grapheme'});return{w:t=>[...w.segment(t)].map(x=>x.segment),g:t=>[...g.segment(t)].map(x=>x.segment)}}catch(e){return{w:t=>t.split(/(\s+)/),g:t=>Array.from(t)}}})();
+function blurType(el,text,d0=0){
+  if(RM.matches){el.textContent=text;return 0}
+  el.replaceChildren();let k=0;el.setAttribute('aria-label',text);
+  SEG.w(text).forEach(w=>{if(/^\s+$/.test(w)){el.append(w);return}const b=document.createElement('span');b.className='bt';b.setAttribute('aria-hidden','true');SEG.g(w).forEach(ch=>{const i=document.createElement('i');i.textContent=ch;i.style.setProperty('--k',k++);b.append(i)});el.append(b)});
+  el.style.setProperty('--d0',d0+'ms');el.style.setProperty('--n',k);return k;
+}
+function flowIn(box){if(!box||RM.matches)return;box.classList.remove('flin');[...box.children].forEach((c,i)=>c.style.setProperty('--k',i));void box.offsetWidth;box.classList.add('flin')}
+function morph(orb,seq){if(!orb||RM.matches)return;let t=0;seq.forEach(([shape,ms])=>{setTimeout(()=>orb.dataset.shape=shape,t);t+=ms})}
+function moveBlob(){const bar=$('tabbar'),cur=bar&&bar.querySelector('[aria-current=page]'),b=$('tabBlob');if(!cur||!b)return;b.style.width=cur.offsetWidth+'px';b.style.transform=`translateX(${cur.offsetLeft}px)`;b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}
+addEventListener('resize',()=>{const b=$('tabBlob');if(b){b.style.transition='none';moveBlob();requestAnimationFrame(()=>b.style.transition='')}});
+/* the greeting intro, once a day */
+function playIntro(){
+  const I=$('intro');if(!I)return;
+  let seen='';try{seen=localStorage.getItem('kebwan-intro')||''}catch(e){}
+  if(RM.matches||seen===TODAY()){I.hidden=true;return}
+  try{localStorage.setItem('kebwan-intro',TODAY())}catch(e){}
+  const h=new Date().getHours(),name=(S.name||'').trim(),hi=(h<11?'อรุณสวัสดิ์':h<16?'สวัสดีตอนบ่าย':h<19?'สวัสดีตอนเย็น':'ราตรีสวัสดิ์')+(name?' '+name:''),O=$('inOrb'),T=$('inTxt');
+  let done=false;const end=()=>{if(done)return;done=true;I.classList.add('open');setTimeout(()=>{I.hidden=true},950)};
+  I.onclick=end;
+  morph(O,[['drop',0],['ring',520],['pill',650]]);
+  setTimeout(()=>{const n=blurType(T,hi);const w=T.querySelector('.bt')?T.scrollWidth:0;const tw=Math.min(innerWidth*.9,[...T.querySelectorAll('.bt')].reduce((a,x)=>a+x.offsetWidth,0)+ (hi.split(' ').length-1)*14);I.style.setProperty('--tx',(tw/2+22)+'px');T.style.setProperty('--pad','0px');I.classList.add('typing');
+    setTimeout(()=>{T.classList.add('out');I.classList.remove('typing');morph(O,[['pill',0],['dot',380],['ring',420]]);setTimeout(end,1100)},900+n*28)},1250);
+}
 /* ---------- daily flow: one step at a time ---------- */
 const STEPS=[['เช้า','การ์ดเช้านี้','เปิดการ์ดหนึ่งใบเพื่อตั้งใจกับวันนี้'],['อารมณ์','ตอนนี้รู้สึกยังไง','เลือกอารมณ์ แล้วลงลึกว่าเป็นความรู้สึกแบบไหน'],['กิจกรรม','ทำอะไรไปบ้าง','ติ๊กที่ทำแล้ว กดดินสอเพื่อจด กดกล้องเพื่อถ่ายรูป'],['บันทึก','สามบรรทัดของวันนี้','เลือกสำนวนที่ชอบ หรือเขียนเองก็ได้'],['เก็บวัน','เก็บวันนี้ไว้','ตัด vlog บันทึกการ์ด แล้วแชร์']];
 let step=1,stepDir=1;
@@ -1625,8 +1707,8 @@ const stepDone=(k,d=sel)=>{const r=rec(d);return k===1?r.card!=null:k===2?checks
 const firstOpen=d=>{for(let k=d===TODAY()?1:2;k<=4;k++)if(!stepDone(k,d))return k;return 5};
 function renderSteps(){
   $('steps').replaceChildren(...STEPS.map(([l],i)=>{const k=i+1,li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=l;if(stepDone(k))b.classList.add('done');if(k===step)b.setAttribute('aria-current','step');b.setAttribute('aria-label','ขั้นที่ '+k+' '+l+(stepDone(k)?' (ทำแล้ว)':''));b.onclick=()=>setStep(k);li.append(b);return li}));
-  const[,t,h]=STEPS[step-1],isT=sel===TODAY();$('stTitle').textContent=step===2&&!isT?'วันนั้นรู้สึกยังไง':step===3&&!isT?'วันนั้นทำอะไรไปบ้าง':step===4&&!isT?'สามบรรทัดของวันนั้น':t;$('stHint').textContent=h;
-  document.querySelectorAll('.stp').forEach(x=>{const on=+x.dataset.s===step;x.classList.toggle('on',on);x.classList.toggle('back',on&&stepDir<0)});
+  const[,t,h]=STEPS[step-1],isT=sel===TODAY(),tt=step===2&&!isT?'วันนั้นรู้สึกยังไง':step===3&&!isT?'วันนั้นทำอะไรไปบ้าง':step===4&&!isT?'สามบรรทัดของวันนั้น':t;if($('stTitle').getAttribute('aria-label')!==tt&&$('stTitle').textContent!==tt){const n=blurType($('stTitle'),tt);morph($('stOrb'),[['pill',0],['ring',380+n*28]])}$('stHint').textContent=h;
+  document.querySelectorAll('.stp').forEach(x=>{const on=+x.dataset.s===step;const was=x.classList.contains('on');x.classList.toggle('on',on);x.classList.toggle('back',on&&stepDir<0);if(on&&!was)flowIn(x)});
   $('stBack').hidden=step<=1;
   $('stNext').textContent=step<5?'ถัดไป · '+STEPS[step][0]+' ›':'เสร็จสำหรับวันนี้ ✓';
   if(step===1)renderStepCard();
@@ -1640,7 +1722,7 @@ function renderStepCard(){
 }
 function showTab(t){
   document.body.classList.remove('t-today','t-mood','t-book','t-sum');document.body.classList.add('t-'+t);
-  document.querySelectorAll('#tabbar button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('#tabbar button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));moveBlob();document.querySelectorAll('body>section.band').forEach(x=>{if(getComputedStyle(x).display!=='none')flowIn(x.querySelector('.wrap'))});
   scrollTo({top:0});
   if(t==='mood')renderTracker();if(t==='book'){renderJournal();renderAlbum()}if(t==='sum')renderMonth();if(t==='today')kick();
 }
@@ -1658,7 +1740,7 @@ function showTab(t){
   document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
   const after=()=>{renderSteps();if(rec(TODAY()).card!=null&&sel===TODAY()&&step===1)setStep(2)};
   $('mStart').addEventListener('click',after);$('mSkip').addEventListener('click',()=>{if(sel===TODAY()&&step===1)setStep(2)});
-  document.body.classList.add('t-today');step=firstOpen(sel);renderSteps();
+  document.body.classList.add('t-today');step=firstOpen(sel);renderSteps();requestAnimationFrame(()=>{const b=$('tabBlob');b.style.transition='none';moveBlob();requestAnimationFrame(()=>b.style.transition='')});playIntro();
 })();
 if(document.fonts)Promise.all(['700 60px Anuphan','500 30px Anuphan','700 60px "Josefin Sans"'].map(f=>document.fonts.load(f))).then(()=>{bmCache.clear();drawCard();renderMonth();renderAlbum();kick()}).catch(()=>{});
 }

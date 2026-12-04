@@ -437,7 +437,6 @@ span.bt{display:inline-block!important;white-space:nowrap!important}
 .mbtn.main{color:#0b0b12;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--spin),#ffffff,#ffc08a,#e9d5ff,#9fb6ff,#ffffff) border-box;border:2px solid transparent;padding:12px 30px;font-weight:500;box-shadow:0 0 30px #ffd6b040,0 0 60px #c9b7ff30;animation:orbSpin 4s linear infinite}
 .mcount{opacity:.35}
 
-.fc.flip .face.back{opacity:0;transition:opacity .25s linear .75s}
 .fc.flip .face.front{box-shadow:0 30px 70px #000000a6}
 
 .fc .in{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}
@@ -457,6 +456,33 @@ span.bt{display:inline-block!important;white-space:nowrap!important}
 .front.mesh em{color:var(--ft);opacity:.62;font-weight:400!important}
 .front.mesh .fb{color:var(--ft);opacity:.45}
 
+
+/* ---------- the chosen card: crisp, 3D, holographic, drag to spin ---------- */
+.fc{transition:transform 1.05s var(--fluid),translate .5s var(--fluid),opacity .6s var(--glide),filter .6s var(--glide),width .9s var(--fluid)}
+.fc.chosen{perspective:1600px}
+.fc.spin .in{transition:none!important;transform:rotateX(var(--rx,0deg)) rotateY(calc(180deg + var(--ry,0deg)))!important;cursor:grab}
+.fc.spin.drag .in{cursor:grabbing}
+.fc.spin{touch-action:none;filter:drop-shadow(0 30px 40px #00000080)}
+.holo{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:calc(.12 + var(--hp,0)*.55);mix-blend-mode:color-dodge;
+  background:repeating-linear-gradient(115deg,#ff8ab8 0%,#ffd57a 7%,#8affd0 14%,#7ac8ff 21%,#c79bff 28%,#ff8ab8 35%);background-size:260% 260%;background-position:var(--hx,50%) var(--hy,50%);transition:opacity .4s}
+.holo::before{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:overlay;opacity:.9;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),#ffffffd0 0,#ffffff40 18%,transparent 46%)}
+.holo::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:calc(.25 + var(--hp,0)*.75);mix-blend-mode:screen;
+  background-image:radial-gradient(circle,#fff 0 .9px,transparent 1.4px),radial-gradient(circle,#fff 0 .7px,transparent 1.2px);background-size:23px 29px,37px 31px;background-position:calc(var(--hx,50%)*.4) 3px,7px calc(var(--hy,50%)*.5);
+  -webkit-mask:radial-gradient(circle at var(--gx,50%) var(--gy,30%),#000 0,transparent 55%);mask:radial-gradient(circle at var(--gx,50%) var(--gy,30%),#000 0,transparent 55%);animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{to{background-position:calc(var(--hx,50%)*.4 + 9px) 11px,1px calc(var(--hy,50%)*.5 + 6px)}}
+.fc:not(.spin) .holo{opacity:.1}
+.spinhint{position:absolute;left:50%;bottom:-34px;translate:-50% 0;white-space:nowrap;font:300 12.5px Kanit,sans-serif;color:#ffffff80;pointer-events:none;transition:opacity .6s}
+/* tidier spacing on the card screen */
+.morning{grid-template-rows:auto minmax(0,1fr) auto;row-gap:12px}
+.morning .mtop h2{font-size:clamp(24px,3.2vw,34px)!important}
+.deck{min-height:0;height:100%}
+.mfoot{padding-top:30px}
+@media (prefers-reduced-motion:reduce){.holo::after{animation:none}}
+
+.face.back .holo{opacity:calc(.04 + var(--hp,0)*.22)}
+.front .holo{opacity:calc(.16 + var(--hp,0)*.7)}
+.fc:not(.spin) .holo{opacity:.08}
 </style>
 </head>
 <body>
@@ -1580,19 +1606,20 @@ function buildCard(i,flipped){
   const [cat,q,act]=DECK[i]||DECK[0],tint=CAT_TINT[cat]||'#1f1a2e';
   const el=document.createElement('div');el.className='fc'+(flipped?' flip chosen':'');el.tabIndex=0;el.setAttribute('role','button');el.style.setProperty('--tint',tint);
   const inn=document.createElement('div');inn.className='in';
-  const back=document.createElement('div');back.className='face back';back.classList.add('glass');back.innerHTML='<i class="orb3 bko" data-shape="ring"></i><span class="bw">เก็บวัน</span>';
+  const back=document.createElement('div');back.className='face back';back.classList.add('glass');back.innerHTML='<i class="orb3 bko" data-shape="ring"></i><span class="bw">เก็บวัน</span><i class="holo"></i>';
   const front=document.createElement('div');front.className='face front mesh';meshVars(front,CAT_MESH[cat]||CAT_MESH['โฟกัส']);front.style.setProperty('--ba',(110+hash('f'+i)%40)+'deg');{const fl=CAT_FLAT[cat]||CAT_FLAT['โฟกัส'];front.style.setProperty('--flat',fl[0]);front.style.setProperty('--ft',fl[1])}
   const b=document.createElement('b');{const cl=q.split(' ').filter(Boolean),len=x=>x.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g,'').length,n=Math.max(...cl.map(len));b.style.fontSize=Math.max(4.6,Math.min(6.6,88/n)).toFixed(2)+'cqw';cl.forEach(x=>{const sp=document.createElement('span');sp.textContent=x;b.append(sp)})}const em=document.createElement('em');em.textContent='ลองทำวันนี้ · '+act;const ft=document.createElement('i');ft.className='fb';ft.textContent=String(i+1).padStart(3,'0')+' / '+DECK.length;
-  front.append(b,em,ft);inn.append(back,front);el.append(inn);el.setAttribute('aria-label',flipped?'การ์ด'+cat+': '+q:'การ์ดคว่ำ กดเพื่อเปิด');return el;
+  front.append(b,em,ft);{const h=document.createElement('i');h.className='holo';front.append(h)}inn.append(back,front);el.append(inn);el.setAttribute('aria-label',flipped?'การ์ด'+cat+': '+q:'การ์ดคว่ำ กดเพื่อเปิด');return el;
 }
-function bigScale(el){const w=el.offsetWidth||200;return Math.max(1,Math.min(3.2,innerWidth*.8/w,(innerHeight*.6)/(w*1.6)))}
+function bigScale(el){return 1}
+function bigW(){const D=$('deck'),h=(D&&D.clientHeight)||innerHeight*.6;return Math.round(Math.max(180,Math.min(h*.9/1.6,innerWidth*.84,420)))}
 function openMorning(){
   const t=TODAY(),r=rec(t),D=$('deck');D.replaceChildren();$('mDate').textContent='อรุณสวัสดิ์ · '+thDate(t,{weekday:'long',day:'numeric',month:'long'});
-  if(r.card!=null){const el=buildCard(r.card,true);D.append(el);el.style.animation='none';requestAnimationFrame(()=>el.style.setProperty('--s',bigScale(el)));blurType($('mTitle2'),'การ์ดของเช้านี้',200);$('mHint').textContent='';$('mStart').hidden=false;$('mSkip').hidden=true;$('mShuf').hidden=false;$('mShuf').textContent='↻ เปิดใบใหม่'}
+  if(r.card!=null){const el=buildCard(r.card,true);D.append(el);el.style.animation='none';requestAnimationFrame(()=>{el.style.width=bigW()+'px';spinnable(el)});blurType($('mTitle2'),'การ์ดของเช้านี้',200);$('mHint').textContent='';$('mStart').hidden=false;$('mSkip').hidden=true;$('mShuf').hidden=false;$('mShuf').textContent='↻ เปิดใบใหม่'}
   else{const N=innerWidth<520?9:innerWidth<900?11:13;blurType($('mTitle2'),'เลือกการ์ดของเช้านี้',200);$('mHint').textContent='สุ่มมา '+N+' ใบจาก '+DECK.length+' ใบ · แตะใบที่รู้สึกว่าใช่';$('mStart').hidden=true;$('mSkip').hidden=false;$('mShuf').hidden=false;$('mShuf').textContent='↻ สับใหม่';
     const pick5=deckFor(t,N,mShuf),cw=Math.min(170,Math.max(104,innerWidth*.15)),span=Math.min(46,6+N*3.2),R=Math.min(Math.max(innerWidth*.55,cw*4.2),(Math.min(innerWidth,1200)/2-cw*1.05-6)/Math.sin(span/2*Math.PI/180));pick5.forEach((i,k)=>{const el=buildCard(i,false);const o=k-(pick5.length-1)/2,a=(o/((pick5.length-1)/2||1))*span/2*Math.PI/180;el.style.setProperty('--i',k);const tx=(Math.sin(a)*R).toFixed(1)+'px',tr=(a*180/Math.PI).toFixed(2)+'deg',ty=((1-Math.cos(a))*R+10).toFixed(1)+'px';el.style.setProperty('--x','0px');el.style.setProperty('--r',((k%3)-1)*2+'deg');el.style.setProperty('--y',(-k*1.5)+'px');el.style.zIndex=20+k;setTimeout(()=>{el.style.setProperty('--x',tx);el.style.setProperty('--r',tr);el.style.setProperty('--y',ty);el.dataset.y=ty},RM.matches?0:520+Math.abs(o)*55);
       const pick=()=>{if(rec(t).card!=null)return;days[t]={...rec(t),card:i};saveDay(t);el.style.zIndex=20;
-        D.querySelectorAll('.fc').forEach(o=>{if(o!==el)o.classList.add('gone')});$('mShuf').hidden=true;el.style.zIndex=60;el.style.setProperty('--x','0px');el.style.setProperty('--r','0deg');$('mCount').textContent='เปิดไปแล้ว '+openedCount()+' / '+DECK.length+' ใบ';el.style.animation='none';el.classList.add('chosen');el.style.setProperty('--y','0px');el.style.setProperty('--s',bigScale(el));setTimeout(()=>el.classList.add('flip'),RM.matches?0:120);if(!RM.matches)setTimeout(()=>{const b=el.querySelector('.front b');if(b){[...b.children].reduce((d,sp)=>{const n=blurType(sp,sp.textContent,d);return d+n*28+80},0)}},620);el.setAttribute('aria-label','การ์ด'+DECK[i][0]+': '+DECK[i][1]);
+        D.querySelectorAll('.fc').forEach(o=>{if(o!==el)o.classList.add('gone')});$('mShuf').hidden=true;el.style.zIndex=60;el.style.setProperty('--x','0px');el.style.setProperty('--r','0deg');$('mCount').textContent='เปิดไปแล้ว '+openedCount()+' / '+DECK.length+' ใบ';el.style.animation='none';el.classList.add('chosen');el.style.setProperty('--y','0px');el.style.setProperty('--s',1);el.style.width=bigW()+'px';setTimeout(()=>el.classList.add('flip'),RM.matches?0:120);setTimeout(()=>spinnable(el),RM.matches?0:1300);if(!RM.matches)setTimeout(()=>{const b=el.querySelector('.front b');if(b){[...b.children].reduce((d,sp)=>{const n=blurType(sp,sp.textContent,d);return d+n*28+80},0)}},620);el.setAttribute('aria-label','การ์ด'+DECK[i][0]+': '+DECK[i][1]);
         blurType($('mTitle2'),'การ์ด'+DECK[i][0],300);$('mHint').textContent='';setTimeout(()=>{$('mStart').hidden=false;$('mSkip').hidden=true;$('mShuf').textContent='↻ เปิดใบใหม่';$('mShuf').hidden=false;$('mStart').focus()},RM.matches?0:1300)};
       el.onclick=pick;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};D.append(el)})}
   $('mCount').textContent='เปิดไปแล้ว '+openedCount()+' / '+DECK.length+' ใบ';
@@ -1762,6 +1789,33 @@ renderSettings();refresh();
 setTimeout(()=>{if(!mSkipped)(function w(){document.documentElement.classList.contains('kw-in')?openMorning():setTimeout(w,800)})()},900);
 
 
+
+/* drag a card to spin it in 3D; it shimmers as it turns and settles back face-up */
+function spinnable(el){
+  if(!el||el.classList.contains('spin'))return;el.classList.add('spin');
+  let rx=0,ry=0,vx=0,vy=0,tx=0,ty=0,drag=false,lx=0,ly=0,raf=0,lastT=0,idle=0;
+  const hint=document.createElement('span');hint.className='spinhint';hint.textContent='ลากเพื่อหมุนการ์ด';el.append(hint);
+  const paint=()=>{el.style.setProperty('--rx',rx.toFixed(2)+'deg');el.style.setProperty('--ry',ry.toFixed(2)+'deg');
+    const a=((ry%360)+360)%360,face=Math.abs(rx)/40+Math.min(1,Math.abs(Math.sin(a*Math.PI/180))*1.4);
+    el.style.setProperty('--hp',Math.min(1,face).toFixed(3));el.style.setProperty('--hx',(50+ry*1.1)+'%');el.style.setProperty('--hy',(50+rx*1.6)+'%');
+    el.style.setProperty('--gx',(50-Math.sin(ry*Math.PI/180)*55)+'%');el.style.setProperty('--gy',(35+rx*1.4)+'%')};
+  const loop=t=>{const dt=Math.min(32,t-(lastT||t))/16;lastT=t;
+    if(!drag){
+      if(Math.abs(vy)>.05||Math.abs(vx)>.05){ry+=vy*dt;rx+=vx*dt;vy*=Math.pow(.94,dt);vx*=Math.pow(.9,dt)}
+      const home=Math.round(ry/360)*360,idleT=t/1000;
+      ty=home+(Math.abs(vy)<.6?Math.sin(idleT*.9)*6:0);tx=Math.abs(vx)<.6?Math.cos(idleT*.7)*4:rx;
+      if(Math.abs(vy)<.6){ry+=(ty-ry)*.08*dt;rx+=(tx-rx)*.08*dt}
+    }
+    paint();raf=requestAnimationFrame(loop)};
+  if(!RM.matches)raf=requestAnimationFrame(loop);else paint();
+  el.addEventListener('pointerdown',e=>{drag=true;el.classList.add('drag');lx=e.clientX;ly=e.clientY;vx=vy=0;el.setPointerCapture(e.pointerId);hint.style.opacity=0});
+  el.addEventListener('pointermove',e=>{
+    if(drag){const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;vy=dx*.55;vx=-dy*.35;ry+=vy;rx=Math.max(-35,Math.min(35,rx-dy*.35));if(RM.matches)paint()}
+    else if(e.pointerType==='mouse'){const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;ry+=((Math.round(ry/360)*360+px*24)-ry)*.25;rx+=((-py*18)-rx)*.25}});
+  const up=()=>{drag=false;el.classList.remove('drag')};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  const stop=new MutationObserver(()=>{if(!el.isConnected){cancelAnimationFrame(raf);stop.disconnect()}});stop.observe(el.parentNode||document.body,{childList:true});
+}
 /* ---------- fluid motion helpers ---------- */
 const SEG=(()=>{try{const w=new Intl.Segmenter('th',{granularity:'word'}),g=new Intl.Segmenter('th',{granularity:'grapheme'});return{w:t=>[...w.segment(t)].map(x=>x.segment),g:t=>[...g.segment(t)].map(x=>x.segment)}}catch(e){return{w:t=>t.split(/(\s+)/),g:t=>Array.from(t)}}})();
 function blurType(el,text,d0=0){

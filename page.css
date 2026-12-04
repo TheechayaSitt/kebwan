@@ -1,0 +1,16 @@
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:300 17px/1.75 Kanit,Anuphan,system-ui,sans-serif;color:#1f1a2e;background:#fbfaf3}
+header{color:#fff;padding:56px 24px 64px;text-align:center;background:linear-gradient(180deg,#2d6fb8,#5f9fd8 55%,#a9c9e6)}
+header a{color:#fff;text-decoration:none;font-weight:500;font-size:28px}
+header small{display:block;font-family:"Josefin Sans",sans-serif;font-weight:600;letter-spacing:.4em;font-size:11px;margin-top:6px}
+header h1{font-weight:400;font-size:clamp(28px,6vw,40px);margin:26px 0 0;line-height:1.25}
+main{max-width:720px;margin:-28px auto 60px;background:#fff;border-radius:24px;padding:clamp(22px,5vw,44px);box-shadow:0 20px 50px #1f1a2e14}
+h2{font-weight:500;font-size:21px;margin:30px 0 6px}
+h2:first-child{margin-top:0}
+p,li{margin:6px 0}
+ul{padding-left:1.2em}
+.upd{opacity:.65;font-size:14px}
+.en{margin-top:36px;padding-top:20px;border-top:1px solid #1f1a2e1f;font-size:15px}
+footer{text-align:center;font-size:14px;padding:0 20px 40px;opacity:.75}
+footer a{color:inherit;margin:0 8px}

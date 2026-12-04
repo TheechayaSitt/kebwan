@@ -177,6 +177,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pen[aria-expanded=true]{background:var(--ink);color:#fff}
 .hlog{flex-basis:100%;display:grid;gap:8px;background:#fff;border:1.5px solid #e4e1d6;border-radius:16px;padding:12px;animation:fdIn .45s var(--spring)}
 .hlog label{display:grid;gap:4px;font-size:12.5px;color:#6a6577}
+.hlog label.nm input{font-weight:600;font-size:16px;background:#fff}
+.hlog label.nm{padding-bottom:8px;border-bottom:1px dashed #e4e1d6}
 .hlog input,.hlog textarea{font:inherit;font-size:15px;color:var(--ink);border:1.5px solid #e4e1d6;border-radius:12px;padding:8px 10px;min-height:40px;background:#fbfaf3;resize:vertical;width:100%}
 .hlog input:focus,.hlog textarea:focus{outline:none;border-color:var(--blue);background:#fff}
 .chip{justify-self:start;border:0;border-radius:999px;background:#e3ecf7;color:#1f4f8a;font-size:13px;padding:6px 12px;min-height:32px;cursor:pointer}
@@ -1121,6 +1123,10 @@ function habitRow(hb,done){
   const cam=document.createElement('button');cam.className='cam';cam.type='button';cam.setAttribute('aria-label','ถ่ายภาพกิจกรรม '+hb.name);cam.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';cam.onclick=()=>{pendingH=hb.id;$('pick').click()};
   li.append(b,pen,cam);
   if(openLog.has(hb.id)){const box=document.createElement('div');box.className='hlog';const lg=logOf(sel,hb);
+    {const lab=document.createElement('label');lab.className='nm';const t=document.createElement('span');t.textContent=isX?'ชื่อรายการ (เฉพาะวันนี้)':'ชื่อกิจกรรม (เปลี่ยนทุกวัน)';const el=document.createElement('input');el.value=hb.name;el.maxLength=40;
+      el.oninput=()=>{const sp=document.querySelector(`.hli[data-id="${hb.id}"] .ht span`);if(sp)sp.textContent=el.value||hb.name};
+      el.onchange=()=>{const v=el.value.trim();if(!v||v===hb.name){el.value=hb.name;return}if(isX){upd(r=>{r.extra=(r.extra||[]).map(z=>z.id===hb.id?{...z,name:v}:z)})}else{const h=S.habits.find(z=>z.id===hb.id);if(h){h.name=v;saveSettings()}}specCache.clear();bmCache.clear();dayChanged()};
+      el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}};lab.append(t,el);box.append(lab)}
     fieldsOf(hb).forEach((f,k)=>{const lab=document.createElement('label');const t=document.createElement('span');t.textContent=f;const el=document.createElement(longF(f)?'textarea':'input');if(el.tagName==='TEXTAREA')el.rows=2;el.maxLength=400;el.value=lg[f]||'';el.oninput=()=>setLog(hb,f,el.value);
       if(bookF(f)){const id='bk'+hb.id;el.setAttribute('list',id);const dl=document.createElement('datalist');dl.id=id;allBooks(hb).forEach(v=>{const o=document.createElement('option');o.value=v;dl.append(o)});lab.append(dl);
         const lb=lastBook(hb);if(lb&&!el.value){const c=document.createElement('button');c.type='button';c.className='chip';c.textContent='📖 อ่านต่อ: '+lb;c.onclick=()=>{el.value=lb;setLog(hb,f,lb);c.remove()};lab.append(t,el,c);box.append(lab);return}}

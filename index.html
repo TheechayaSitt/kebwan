@@ -556,6 +556,40 @@ span.bt{display:inline-block!important;white-space:nowrap!important}
 .mbtn.main:hover,.mbtn.main:focus-visible{animation-play-state:running}
 .orb3{animation-play-state:paused}
 .intro .orb3,.orb3:hover,.sthead:hover .orb3,.fc:hover .bko{animation-play-state:running}
+
+/* mood step v2 */
+.mzq{font:600 22px/1.3 Kanit,Anuphan,sans-serif;margin:4px 0 14px;color:var(--ink)}
+.mzseg{display:grid;grid-template-columns:1fr 1fr;background:#1f1a2e0d;border-radius:999px;padding:4px;margin-bottom:14px}
+.mzseg button{border:0;background:none;border-radius:999px;min-height:40px;font:500 14.5px Kanit,Anuphan,sans-serif;color:#6a6577;cursor:pointer;transition:background .3s,color .3s}
+.mzseg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px #1f1a2e1a}
+.mzgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mzt{border:0;border-radius:18px;background:color-mix(in srgb,var(--ec) 16%,#fff);color:var(--ink);min-height:84px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:500 15px Kanit,Anuphan,sans-serif;cursor:pointer;transition:transform .35s var(--spring),background .3s}
+.mzt i{width:26px;height:26px;border-radius:50%;background:var(--ec);box-shadow:0 3px 10px color-mix(in srgb,var(--ec) 45%,transparent)}
+.mzt:active{transform:scale(.95)}
+.mzt[aria-pressed=true]{background:var(--ec);color:var(--et)}
+.mzt[aria-pressed=true] i{background:#fff}
+.mzsel{display:flex;align-items:center;gap:12px;padding:18px 18px;border-radius:22px;background:var(--ec);color:var(--et);margin:4px 0 18px}
+.mzsel.pour{animation:fdIn .5s var(--spring)}
+.mzst{flex:1;display:grid;gap:2px}
+.mzst small{font-size:13px;opacity:.8}
+.mzst b{font:600 28px/1.15 Kanit,Anuphan,sans-serif}
+.mzch{border:0;border-radius:999px;background:#ffffffd9;color:#1f1a2e;font:500 14px Kanit,Anuphan,sans-serif;padding:8px 16px;min-height:40px;cursor:pointer}
+.stp .feel{margin:0;padding:0;background:none;border:0;animation:none}
+.mzh{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px;font:500 14.5px Kanit,Anuphan,sans-serif;color:var(--ink)}
+.mzh em{font-style:normal;font-size:14px;color:color-mix(in srgb,var(--ec) 70%,#1f1a2e)}
+.mzf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.mzfe{border:1.5px solid #1f1a2e1f;background:#fff;color:var(--ink);border-radius:14px;min-height:48px;padding:8px 10px;font:400 15px Kanit,Anuphan,sans-serif;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.mzfe[aria-pressed=true]{background:color-mix(in srgb,var(--ec) 18%,#fff);border-color:var(--ec);font-weight:500}
+.mzlv input{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--ec) var(--p,50%),#1f1a2e17 var(--p,50%));outline:none;margin:6px 0 4px}
+.mzlv input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--ec);box-shadow:0 2px 8px #1f1a2e33;cursor:pointer}
+.mzlv input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--ec);cursor:pointer}
+.mzends{display:flex;justify-content:space-between;font-size:12.5px;color:#6a6577}
+.mzlink{border:0;background:none;color:#6a6577;font:500 14px Kanit,Anuphan,sans-serif;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.stp .chk{margin-top:18px;padding-bottom:110px}
+.mztl summary{cursor:pointer;font-size:13.5px;color:#6a6577;padding:6px 0;list-style:none}
+.mztl summary::before{content:'▸ '}
+.mztl[open] summary::before{content:'▾ '}
+.mztl .tl{margin-top:6px}
 </style>
 </head>
 <body>
@@ -1504,7 +1538,7 @@ function renderJournal(){
 function setMood(k){pickEmo(k);syncLive(sel);setStory(true);heads();renderAlbum();renderMonth();drawCardSoon()}
 
 /* ---------- emotion wheel check-ins ---------- */
-let newCheck=false;
+let newCheck=false,pickOpen=false,moodSide=1;
 const LVL=['นิดหน่อย','เล็กน้อย','กลางๆ','ค่อนข้างมาก','มาก'];
 function moodDone(){syncLive(sel);setStory(true);heads();renderAlbum();renderMonth();renderMoodUI();renderTracker();drawCardSoon()}
 function editChecks(fn){upd(r=>{const c=(r.checks&&r.checks.length?r.checks:checksOf(sel)).map(x=>({...x,f:[...(x.f||[])]}));fn(c);r.checks=c;r.mood=c.length?c[c.length-1].e:'';r.story=null})}
@@ -1515,24 +1549,46 @@ function pickEmo(k){
   newCheck=false;moodDone();
 }
 function renderMoodUI(){
-  const c=checksOf(sel),last=newCheck?null:c[c.length-1];
+  const c=checksOf(sel),last=newCheck?null:c[c.length-1],picking=!last||pickOpen;
   $('mzLbl').textContent=newCheck?'เลือกความรู้สึกของตอนนี้':sel===TODAY()?'ตอนนี้รู้สึกยังไง':'วันนั้นรู้สึกยังไง';
-  const grp=(side,ttl)=>{const g=document.createElement('div');g.className='eg';const h=document.createElement('span');h.className='eh';h.textContent=ttl;g.append(h);
-    Object.entries(MOODS).filter(([,m])=>m.side===side).forEach(([k,m])=>{const b=document.createElement('button');b.className='md';b.type='button';b.dataset.k=k;const on=!!last&&last.e===k;b.setAttribute('aria-pressed',on);if(on&&fillK===k){b.classList.add('fill');b.style.setProperty('--fx',fillAt)}b.style.setProperty('--ec',m.col);b.style.setProperty('--et',m.tx);const i=document.createElement('i');b.append(i,m.l);b.title=skyOf(k).n;b.onclick=()=>pickEmo(k);g.append(b)});return g};
-  $('moods').replaceChildren(grp(1,'☺ น่าพึงพอใจ'),grp(-1,'☹ ไม่น่าพึงพอใจ'));
-  const F=$('feel');F.hidden=!last;
-  if(last){const m=MOODS[last.e];F.style.setProperty('--ec',m.col);const h=document.createElement('p');h.className='fh';h.textContent='ลึกลงไปคือความรู้สึกแบบไหน (เลือกได้หลายข้อ)';
-    const row=document.createElement('div');row.className='fr';m.f.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='fe';b.textContent=x;b.setAttribute('aria-pressed',(last.f||[]).includes(x));b.onclick=()=>{editChecks(a=>{const l=a[a.length-1];l.f=l.f.includes(x)?l.f.filter(y=>y!==x):[...l.f,x]});moodDone()};row.append(b)});
-    const lv=document.createElement('div');lv.className='lv';const ll=document.createElement('span');ll.textContent='ระดับ';lv.append(ll);
-    for(let n=1;n<=5;n++){const b=document.createElement('button');b.type='button';b.className='ld';b.setAttribute('aria-label','ระดับ '+n+' '+LVL[n-1]);b.setAttribute('aria-pressed',(last.i||3)>=n);b.style.setProperty('--s',(.55+n*.12).toFixed(2));b.onclick=()=>{editChecks(a=>{a[a.length-1].i=n});moodDone()};lv.append(b)}
-    const lt=document.createElement('em');lt.textContent=LVL[(last.i||3)-1];lv.append(lt);F.replaceChildren(h,row,lv);if(fillK){F.classList.remove('pour');void F.offsetWidth;F.classList.add('pour');flowIn(row)}}fillK=null;
+  const E=(t,cl,tx)=>{const e=document.createElement(t);if(cl)e.className=cl;if(tx!=null)e.textContent=tx;return e};
+  const M=$('moods');M.replaceChildren();
+  if(picking){
+    if(last&&MOODS[last.e])moodSide=MOODS[last.e].side;
+    const seg=E('div','mzseg');seg.setAttribute('role','tablist');
+    [[1,'☺ ดี'],[-1,'☹ ไม่ค่อยดี']].forEach(([sd,t])=>{const b=E('button','',t);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',moodSide===sd);b.onclick=()=>{moodSide=sd;renderMoodUI()};seg.append(b)});
+    const g=E('div','mzgrid');
+    Object.entries(MOODS).filter(([,m])=>m.side===moodSide).forEach(([k,m])=>{const b=E('button','mzt');b.type='button';b.dataset.k=k;b.style.setProperty('--ec',m.col);b.style.setProperty('--et',m.tx);b.setAttribute('aria-pressed',!!last&&last.e===k);b.append(E('i'),E('span','',m.l));b.onclick=()=>{pickOpen=false;pickEmo(k)};g.append(b)});
+    M.append(seg,g);flowIn(g);
+    if(last){const x=E('button','mzlink','ยกเลิก');x.type='button';x.onclick=()=>{pickOpen=false;renderMoodUI()};M.append(x)}
+  }else{
+    const m=MOODS[last.e];
+    const card=E('div','mzsel');card.style.setProperty('--ec',m.col);card.style.setProperty('--et',m.tx);
+    const tx=E('div','mzst');tx.append(E('small','',sel===TODAY()?'ตอนนี้รู้สึก':'วันนั้นรู้สึก'),E('b','',m.l));
+    const ch=E('button','mzch','เปลี่ยน');ch.type='button';ch.onclick=()=>{pickOpen=true;renderMoodUI()};
+    card.append(tx,ch);M.append(card);
+    if(fillK){card.classList.remove('pour');void card.offsetWidth;card.classList.add('pour')}
+  }
+  const F=$('feel');F.hidden=picking;F.replaceChildren();
+  if(!picking){const m=MOODS[last.e];F.style.setProperty('--ec',m.col);
+    F.append(E('p','mzh','ลึกลงไปเป็นแบบไหน'));
+    const row=E('div','mzf');m.f.forEach(x=>{const b=E('button','mzfe',x);b.type='button';b.setAttribute('aria-pressed',(last.f||[]).includes(x));b.onclick=()=>{editChecks(a=>{const l=a[a.length-1];l.f=l.f.includes(x)?l.f.filter(y=>y!==x):[...l.f,x]});moodDone()};row.append(b)});
+    F.append(row);
+    const lv=E('div','mzlv'),hd=E('p','mzh','มากแค่ไหน');const val=E('em','',LVL[(last.i||3)-1]);hd.append(val);
+    const r=document.createElement('input');r.type='range';r.min=1;r.max=5;r.step=1;r.value=last.i||3;r.setAttribute('aria-label','ระดับความรู้สึก');
+    r.oninput=()=>{val.textContent=LVL[r.value-1];r.style.setProperty('--p',((r.value-1)/4*100)+'%')};r.style.setProperty('--p',(((last.i||3)-1)/4*100)+'%');
+    r.onchange=()=>{const n=+r.value;editChecks(a=>{a[a.length-1].i=n});moodDone()};
+    const ends=E('div','mzends');ends.append(E('span','','เบา'),E('span','','มาก'));
+    lv.append(hd,r,ends);F.append(lv);if(fillK)flowIn(row)}
+  fillK=null;
   const C=$('chk');C.replaceChildren();
-  if(c.length){const ul=document.createElement('ul');ul.className='tl';
-    c.forEach((x,j)=>{const m=MOODS[x.e],li=document.createElement('li');li.style.setProperty('--ec',m.col);const t=document.createElement('b');t.textContent=hhmm(x.t);const tx=document.createElement('span');tx.textContent=m.l+(x.f&&x.f.length?' · '+x.f.join(', '):'');const del=document.createElement('button');del.type='button';del.textContent='×';del.setAttribute('aria-label','ลบบันทึกเวลา '+hhmm(x.t));del.onclick=()=>{editChecks(a=>a.splice(j,1));newCheck=false;moodDone()};li.append(t,tx,del);ul.append(li)});C.append(ul)}
-  if(c.length&&!newCheck){const b=document.createElement('button');b.type='button';b.className='addck';b.textContent='+ บันทึกความรู้สึกอีกครั้ง';b.onclick=()=>{newCheck=true;renderMoodUI()};C.append(b)}
-  if(newCheck){const b=document.createElement('button');b.type='button';b.className='addck';b.textContent='ยกเลิก';b.onclick=()=>{newCheck=false;renderMoodUI()};C.append(b)}
+  if(!picking){
+    if(c.length>1){const d=E('details','mztl');const sm=E('summary','','วันนี้บันทึกไว้ '+c.length+' ครั้ง');d.append(sm);const ul=E('ul','tl');
+      c.forEach((x,j)=>{const m=MOODS[x.e],li=E('li');li.style.setProperty('--ec',m.col);const del=E('button','','×');del.type='button';del.setAttribute('aria-label','ลบบันทึกเวลา '+hhmm(x.t));del.onclick=()=>{editChecks(a=>a.splice(j,1));newCheck=false;moodDone()};li.append(E('b','',hhmm(x.t)),E('span','',m.l+(x.f&&x.f.length?' · '+x.f.join(', '):'')),del);ul.append(li)});
+      d.append(ul);C.append(d)}
+    const b=E('button','mzlink','+ บันทึกความรู้สึกอีกช่วง');b.type='button';b.onclick=()=>{newCheck=true;pickOpen=false;renderMoodUI()};C.append(b)
+  }else if(newCheck){const b=E('button','mzlink','ยกเลิก');b.type='button';b.onclick=()=>{newCheck=false;renderMoodUI()};C.append(b)}
 }
-
 /* ---------- mood tracker ---------- */
 let mtRange=30,mtFocus=null;
 const EK=Object.keys(MOODS);

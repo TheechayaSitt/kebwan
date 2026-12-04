@@ -1588,18 +1588,20 @@ function buildCard(i,flipped){
 function bigScale(el){const w=el.offsetWidth||200;return Math.max(1,Math.min(3.2,innerWidth*.8/w,(innerHeight*.6)/(w*1.6)))}
 function openMorning(){
   const t=TODAY(),r=rec(t),D=$('deck');D.replaceChildren();$('mDate').textContent='อรุณสวัสดิ์ · '+thDate(t,{weekday:'long',day:'numeric',month:'long'});
-  if(r.card!=null){const el=buildCard(r.card,true);D.append(el);el.style.animation='none';requestAnimationFrame(()=>el.style.setProperty('--s',bigScale(el)));$('mTitle2').textContent='การ์ดของเช้านี้';$('mHint').textContent='';$('mStart').hidden=false;$('mSkip').hidden=true;$('mShuf').hidden=true}
-  else{const N=innerWidth<520?9:innerWidth<900?11:13;blurType($('mTitle2'),'เลือกการ์ดของเช้านี้',200);$('mHint').textContent='สุ่มมา '+N+' ใบจาก '+DECK.length+' ใบ · แตะใบที่รู้สึกว่าใช่';$('mStart').hidden=true;$('mSkip').hidden=false;$('mShuf').hidden=false;
+  if(r.card!=null){const el=buildCard(r.card,true);D.append(el);el.style.animation='none';requestAnimationFrame(()=>el.style.setProperty('--s',bigScale(el)));blurType($('mTitle2'),'การ์ดของเช้านี้',200);$('mHint').textContent='';$('mStart').hidden=false;$('mSkip').hidden=true;$('mShuf').hidden=false;$('mShuf').textContent='↻ เปิดใบใหม่'}
+  else{const N=innerWidth<520?9:innerWidth<900?11:13;blurType($('mTitle2'),'เลือกการ์ดของเช้านี้',200);$('mHint').textContent='สุ่มมา '+N+' ใบจาก '+DECK.length+' ใบ · แตะใบที่รู้สึกว่าใช่';$('mStart').hidden=true;$('mSkip').hidden=false;$('mShuf').hidden=false;$('mShuf').textContent='↻ สับใหม่';
     const pick5=deckFor(t,N,mShuf),cw=Math.min(170,Math.max(104,innerWidth*.15)),span=Math.min(46,6+N*3.2),R=Math.min(Math.max(innerWidth*.55,cw*4.2),(Math.min(innerWidth,1200)/2-cw*1.05-6)/Math.sin(span/2*Math.PI/180));pick5.forEach((i,k)=>{const el=buildCard(i,false);const o=k-(pick5.length-1)/2,a=(o/((pick5.length-1)/2||1))*span/2*Math.PI/180;el.style.setProperty('--i',k);const tx=(Math.sin(a)*R).toFixed(1)+'px',tr=(a*180/Math.PI).toFixed(2)+'deg',ty=((1-Math.cos(a))*R+10).toFixed(1)+'px';el.style.setProperty('--x','0px');el.style.setProperty('--r',((k%3)-1)*2+'deg');el.style.setProperty('--y',(-k*1.5)+'px');el.style.zIndex=20+k;setTimeout(()=>{el.style.setProperty('--x',tx);el.style.setProperty('--r',tr);el.style.setProperty('--y',ty);el.dataset.y=ty},RM.matches?0:520+Math.abs(o)*55);
       const pick=()=>{if(rec(t).card!=null)return;days[t]={...rec(t),card:i};saveDay(t);el.style.zIndex=20;
         D.querySelectorAll('.fc').forEach(o=>{if(o!==el)o.classList.add('gone')});$('mShuf').hidden=true;el.style.zIndex=60;el.style.setProperty('--x','0px');el.style.setProperty('--r','0deg');$('mCount').textContent='เปิดไปแล้ว '+openedCount()+' / '+DECK.length+' ใบ';el.style.animation='none';el.classList.add('chosen');el.style.setProperty('--y','0px');el.style.setProperty('--s',bigScale(el));setTimeout(()=>el.classList.add('flip'),RM.matches?0:120);if(!RM.matches)setTimeout(()=>{const b=el.querySelector('.front b');if(b){[...b.children].reduce((d,sp)=>{const n=blurType(sp,sp.textContent,d);return d+n*28+80},0)}},620);el.setAttribute('aria-label','การ์ด'+DECK[i][0]+': '+DECK[i][1]);
-        blurType($('mTitle2'),'การ์ด'+DECK[i][0],300);$('mHint').textContent='';setTimeout(()=>{$('mStart').hidden=false;$('mSkip').hidden=true;$('mStart').focus()},RM.matches?0:1300)};
+        blurType($('mTitle2'),'การ์ด'+DECK[i][0],300);$('mHint').textContent='';setTimeout(()=>{$('mStart').hidden=false;$('mSkip').hidden=true;$('mShuf').textContent='↻ เปิดใบใหม่';$('mShuf').hidden=false;$('mStart').focus()},RM.matches?0:1300)};
       el.onclick=pick;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};D.append(el)})}
   $('mCount').textContent='เปิดไปแล้ว '+openedCount()+' / '+DECK.length+' ใบ';
   $('morning').classList.add('on');
 }
 const closeMorning=()=>$('morning').classList.remove('on');
-$('mStart').onclick=closeMorning;$('mShuf').onclick=()=>{const D=$('deck');D.querySelectorAll('.fc').forEach(o=>o.classList.add('gone'));mShuf++;setTimeout(openMorning,RM.matches?0:380)};$('mSkip').onclick=()=>{mSkipped=true;closeMorning()};$('cardBtn').onclick=openMorning;
+/* draw again: today's card goes back to the deck and a fresh spread is dealt */
+function redraw(){const t=TODAY();if(rec(t).card!=null){days[t]={...rec(t),card:null};saveDay(t)}const D=$('deck');D.querySelectorAll('.fc').forEach(o=>o.classList.add('gone'));mShuf++;if(!$('morning').classList.contains('on')){openMorning();return}setTimeout(openMorning,RM.matches?0:380)}
+$('mStart').onclick=closeMorning;$('mShuf').onclick=redraw;$('mSkip').onclick=()=>{mSkipped=true;closeMorning()};$('cardBtn').onclick=openMorning;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMorning()});
 
 /* ---------- vlog: photos and clips kept per day ---------- */
@@ -1757,7 +1759,7 @@ $('reveal').onclick=()=>$('reveal').classList.remove('on');
 drawLogo($('navLogo').getContext('2d'),4,8,80,'#fff',true);
 
 renderSettings();refresh();
-setTimeout(()=>{if(rec(TODAY()).card==null&&!mSkipped)(function w(){document.documentElement.classList.contains('kw-in')?openMorning():setTimeout(w,800)})()},900);
+setTimeout(()=>{if(!mSkipped)(function w(){document.documentElement.classList.contains('kw-in')?openMorning():setTimeout(w,800)})()},900);
 
 
 /* ---------- fluid motion helpers ---------- */
@@ -1807,7 +1809,7 @@ function renderSteps(){
 function setStep(k){stepDir=k>=step?1:-1;step=Math.max(1,Math.min(5,k));renderSteps();const p=document.querySelector('.panel');if(innerWidth>760)p.scrollTop=0;else{const y=p.getBoundingClientRect().top+scrollY-12;if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:RM.matches?'auto':'smooth'})}}
 function renderStepCard(){
   const box=$('stCard'),r=rec(sel),isT=sel===TODAY();box.replaceChildren();
-  if(r.card!=null){const w=document.createElement('div');w.className='mcard';const el=buildCard(r.card,true);el.removeAttribute('tabindex');el.removeAttribute('role');w.append(el);if(isT){const b=document.createElement('button');b.type='button';b.className='btn o sm';b.textContent='ดูการ์ดเต็มจอ';b.onclick=openMorning;w.append(b)}box.append(w);return}
+  if(r.card!=null){const w=document.createElement('div');w.className='mcard';const el=buildCard(r.card,true);el.removeAttribute('tabindex');el.removeAttribute('role');w.append(el);if(isT){const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;justify-content:center';const b=document.createElement('button');b.type='button';b.className='btn o sm';b.textContent='ดูการ์ดเต็มจอ';b.onclick=openMorning;const n=document.createElement('button');n.type='button';n.className='btn o sm';n.textContent='↻ เปิดใบใหม่';n.onclick=()=>{redraw();renderSteps()};row.append(b,n);w.append(row)}box.append(w);return}
   if(!isT){const p=document.createElement('p');p.className='sthint';p.textContent='วันนั้นไม่ได้เปิดการ์ด ไปขั้นถัดไปได้เลย';box.append(p);return}
   const c=document.createElement('button');c.type='button';c.className='cta';c.innerHTML='เปิดการ์ดเช้านี้<small>สุ่มจาก '+DECK.length+' ใบ · ใช้เวลาไม่ถึงนาที</small>';c.onclick=openMorning;box.append(c);
 }

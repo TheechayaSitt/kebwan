@@ -281,7 +281,7 @@ body.t-mood>section.band:not(#moodtr),body.t-book>section.band:not(#journal):not
 .cta small{font:300 13.5px Kanit,sans-serif;opacity:.8}
 .cta:hover{transform:translateY(-3px)}
 .cta:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.stp .story{font-size:20px;margin:6px 0 12px;min-height:0}
+.stp .story{font:400 19px/1.75 Kanit,Anuphan,sans-serif;margin:6px 0 12px;min-height:0;color:var(--ink)}
 .stp .kick,.stp h2{display:none}
 .stp .vhead{display:block}
 .stp .vhead .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -732,7 +732,7 @@ const MOODS={
 /* moods saved before the emotion wheel */
 const LEG={happy:'joy',excited:'joy',calm:'peace',tired:'sad',sad:'sad',grumpy:'anger'};
 const ACT={ring:'ตื่นได้ตรงเวลา',glow:'เปิดม่านให้แสงเข้ามา',wave:'ดื่มน้ำครบ',dots:'อ่านหนังสือไปอีกนิด',zig:'ได้ขยับร่างกาย',chart:'เทรดตามแผนไม่หลุด',petal:'ได้นั่งนิ่งกับลมหายใจ'};
-const OPEN={"proud": ["ที่ภูมิใจในตัวเองเงียบๆ", "ที่ได้เห็นว่าตัวเองทำได้", "ที่อยากตบไหล่ตัวเองสักที"], "joy": ["ที่หัวเราะได้ง่ายกว่าทุกวัน", "ที่ใจอิ่มเหมือนแดดบ่าย", "ที่อะไรก็ดูสนุกไปหมด"], "interest": ["ที่อยากรู้อยากลองไปหมด", "ที่ใจจดจ่อกับบางอย่างเต็มที่", "ที่ตาเป็นประกายกับเรื่องใหม่"], "confident": ["ที่ใจมั่นคงเหมือนฟ้าใส", "ที่รู้สึกว่าทุกอย่างจะไปได้ดี", "ที่ก้าวเดินได้อย่างอุ่นใจ"], "love": ["ที่หัวใจอบอุ่นกว่าปกติ", "ที่ได้ใกล้ชิดกับคนสำคัญ", "ที่รู้สึกเป็นที่รัก"], "peace": ["ที่เงียบและนุ่มเหมือนลมบ่าย", "ที่ใจนิ่งพอจะได้ยินตัวเอง", "ที่ไม่ต้องรีบไปไหน"], "shame": ["ที่อยากหลบหน้าโลกสักพัก", "ที่ใจอึดอัดกับบางเรื่อง", "ที่ยังให้อภัยตัวเองได้ไม่หมด"], "sad": ["ที่ฟ้าในใจครึ้มไปหน่อย", "ที่มีเรื่องให้คิดถึงเยอะ", "ที่ใจหนักกว่าที่คิด"], "surprise": ["ที่เรื่องไม่คาดคิดพุ่งเข้ามา", "ที่ยังงงกับสิ่งที่เกิดขึ้น", "ที่ใจตามเหตุการณ์ไม่ทัน"], "fear": ["ที่ใจหวั่นกว่าปกติ", "ที่ความกังวลแวะมาบ่อย", "ที่อยากมีใครสักคนอยู่ข้างๆ"], "disgust": ["ที่มีบางอย่างไม่ถูกใจเลย", "ที่อยากถอยห่างจากบางเรื่อง", "ที่ใจปฏิเสธบางสิ่งชัดเจน"], "anger": ["ที่อะไรก็ดูขัดใจไปหมด", "ที่ความอดทนเหลือน้อย", "ที่อยากบ่นกับฟ้าสักที"]};
+const OPEN={"proud": ["รู้สึกภูมิใจในตัวเองเงียบๆ", "ได้เห็นว่าตัวเองทำได้", "อยากตบไหล่ตัวเองสักที"], "joy": ["หัวเราะได้ง่ายกว่าทุกวัน", "ใจอิ่มเหมือนแดดยามบ่าย", "อะไรก็ดูสนุกไปหมด"], "interest": ["อยากรู้อยากลองไปหมด", "ได้จดจ่อกับบางอย่างเต็มที่", "ตื่นเต้นกับเรื่องใหม่ๆ"], "confident": ["ใจมั่นคงเหมือนฟ้าใส", "รู้สึกว่าทุกอย่างจะไปได้ดี", "ก้าวเดินได้อย่างอุ่นใจ"], "love": ["หัวใจอบอุ่นกว่าปกติ", "ได้ใกล้ชิดกับคนสำคัญ", "รู้สึกว่าเป็นที่รัก"], "peace": ["เงียบและนุ่มเหมือนลมบ่าย", "ใจนิ่งพอจะได้ยินตัวเอง", "ไม่ต้องรีบไปไหน"], "shame": ["อยากหลบหน้าโลกสักพัก", "ใจอึดอัดกับบางเรื่อง", "ยังให้อภัยตัวเองได้ไม่หมด"], "sad": ["ฟ้าในใจครึ้มไปหน่อย", "คิดถึงอะไรหลายอย่าง", "ใจหนักกว่าที่คิด"], "surprise": ["มีเรื่องไม่คาดคิดเข้ามา", "ยังงงกับสิ่งที่เกิดขึ้น", "ใจตามเหตุการณ์ไม่ค่อยทัน"], "fear": ["ใจหวั่นกว่าปกติ", "ความกังวลแวะมาบ่อย", "อยากมีใครสักคนอยู่ข้างๆ"], "disgust": ["มีบางอย่างไม่ถูกใจเลย", "อยากถอยห่างจากบางเรื่อง", "ใจปฏิเสธบางอย่างชัดเจน"], "anger": ["อะไรก็ดูขัดใจไปหมด", "ความอดทนเหลือน้อย", "อยากบ่นกับฟ้าสักที"]};
 const MQ={full:'เดือนนี้ภาพวาดสีทองเต็มแผ่น วินัยแน่นมาก',good:'เดือนนี้ไปได้สวย กำแพงรูปค่อยๆ เต็มขึ้น',some:'มีขึ้นมีลง แต่ยังสะสมต่อไม่หยุด',low:'เดือนนี้ได้พักเยอะ เดือนหน้าเริ่มแผ่นใหม่ด้วยกัน'};
 const MARKS=[
   ['full1','ครบทุกข้อ','ทำครบทุกข้อ 1 วัน','#c84b3c'],
@@ -805,19 +805,26 @@ const logTxt=(d,h)=>fieldsOf(h).map(f=>(logOf(d,h)[f]||'').trim()).filter(Boolea
 
 /* three-line diary composed from the day itself */
 function compose(d){
-  const m=moodOf(d),done=HB(d).filter(h=>doneOf(d).includes(h.id)),miss=HB(d).filter(h=>!doneOf(d).includes(h.id)),q=(hash(d)+(rec(d).qi||0)),st=streakAt(d),pick=a=>a[q%a.length];
-  const wd=thDate(d,{weekday:'long'});
+  const m=moodOf(d),H=HB(d),done=H.filter(h=>doneOf(d).includes(h.id)),miss=H.filter(h=>!doneOf(d).includes(h.id)),q=(hash(d)+(rec(d).qi||0)),st=streakAt(d),pick=a=>a[q%a.length];
+  const wd=thDate(d,{weekday:'long'})+'นี้';
+  /* line 1: how the day felt */
   const lc=checksOf(d).slice(-1)[0],ff=lc&&lc.f&&lc.f.length?lc.f.map(x=>x.split(' ')[0]):null;
-  const l1=ff&&q%3!==2?wd+'ที่รู้สึก'+(ff.length>1?ff.slice(0,-1).join(' ')+' และ'+ff[ff.length-1]:ff[0]):wd+pick(OPEN[m]);
-  let l2;
-  if(!done.length)l2='ยังไม่ได้ติ๊กอะไรในรายการเลย';
-  else{const a=done.map(actOf);l2=a.length===1?a[0]+' แค่นั้นก็พอแล้ว':a.length===2?a[0]+' แล้วก็'+a[1]:a.length===3?a[0]+' '+a[1]+' และ'+a[2]:a[0]+' '+a[1]+' กับอีก '+(a.length-2)+' อย่าง'}
+  const l1=ff&&q%3!==2?wd+'รู้สึก'+ff.slice(0,2).join(' และ'):wd+pick(OPEN[m]);
+  /* line 2: what got done, told like a person would */
+  let l2;const logOf1=h=>{const f=fieldsOf(h)[0],v=((rec(d).log||{})[h.id]||{})[f];return v&&String(v).trim()};
+  const book=done.find(h=>kindOf(h.name)==='dots'&&logOf1(h));
+  if(!done.length)l2=pick(['ยังไม่ได้เริ่มอะไร และไม่เป็นไรเลย','วันนี้ขอเดินช้าๆ ไปก่อน']);
+  else if(book&&q%2===0)l2='ได้อ่าน '+logOf1(book)+' ต่ออีกหน่อย'+(done.length>1?' และอีก '+(done.length-1)+' อย่างที่ตั้งใจ':'');
+  else if(!miss.length)l2=pick(['ทำครบทุกอย่างที่ตั้งใจไว้','ทุกอย่างที่ตั้งใจ ทำได้ครบ']);
+  else if(done.length<=2){const a=done.map(actOf);l2=a.length===1?a[0]:a[0]+' และ'+a[1]}
+  else l2='ทำได้ '+done.length+' จาก '+H.length+' อย่างที่ตั้งใจไว้';
+  /* line 3: a gentle close */
   let l3;
-  if(!done.length)l3=pick(['พรุ่งนี้ยังมีภาพวาดใหม่รออยู่','วันพักก็เป็นส่วนหนึ่งของการเดินทาง']);
-  else if(!miss.length)l3=pick(['ครบทุกข้อ ได้ภาพวาดหายากเก็บไว้','เก็บครบทุกช่อง วันนี้ชนะตัวเองแล้ว']);
+  if(!done.length)l3=pick(['วันพักก็เป็นส่วนหนึ่งของการเดินทาง','บางวันแค่ผ่านไปได้ก็พอแล้ว']);
   else if(done.some(h=>kindOf(h.name)==='chart')&&q%3===0)l3='ทำตามแผน ไม่ใช่ทำตามอารมณ์';
-  else if(st>=3&&q%2===0)l3='สะสมติดกันมา '+st+' วันแล้ว ไปต่อนะ';
-  else{const h0=miss[q%miss.length],h={name:h0.name.replace(/ได้$/,'')};l3=pick(['ส่วน'+h.name+' เก็บไว้ให้พรุ่งนี้','ยังขาด'+h.name+' ไม่เป็นไร ค่อยๆ ไป','พรุ่งนี้ลอง'+h.name+'เพิ่มอีกข้อ'])}
+  else if(st>=3&&q%2===0)l3='เดินมาติดกัน '+st+' วันแล้ว ค่อยๆ ไปต่อ';
+  else if(!miss.length)l3=pick(['ภูมิใจในตัวเองแบบเงียบๆ','วันแบบนี้น่าเก็บไว้นานๆ','พรุ่งนี้ขอแบบนี้อีกสักวัน']);
+  else l3=pick(['ส่วนที่เหลือ ค่อยว่ากันพรุ่งนี้','ไม่ครบก็ไม่เป็นไร ค่อยเป็นค่อยไป','ที่ทำได้วันนี้ ก็มากพอแล้ว']);
   return[l1,l2,l3];
 }
 function storyOf(d){const r=rec(d);if(r.mine&&r.mine.trim())return r.mine.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3);if(Array.isArray(r.story)&&r.story.length)return r.story.slice(0,3);return compose(d)}

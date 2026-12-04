@@ -373,6 +373,46 @@ body.t-mood>section.band:not(#moodtr),body.t-book>section.band:not(#journal):not
 .front b span .bt,.front.mesh b .bt{display:inline-block;white-space:nowrap}
 
 span.bt{display:inline-block!important;white-space:nowrap!important}
+
+/* ---------- fluid motion inside: buttons, chips, cards ---------- */
+.lqh{position:relative;overflow:hidden;isolation:isolate}
+.rip{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;width:var(--rs);height:var(--rs);left:var(--rx);top:var(--ry);translate:-50% -50%;background:radial-gradient(circle,#ffffffb3 0,#ffd6b080 30%,#c9b7ff4d 52%,transparent 70%);transform:scale(0);opacity:1;animation:rip .75s var(--glide) forwards}
+.dk .rip,.btn.dk .rip,.mbtn.main .rip{background:radial-gradient(circle,#ffd6b0aa 0,#c9b7ff66 40%,transparent 70%)}
+@keyframes rip{60%{opacity:.9}to{transform:scale(1);opacity:0}}
+/* iridescent ring on hover/focus for outline buttons and chips */
+.btn.o:hover,.btn.o:focus-visible,.addck:hover,.addck:focus-visible,.fe:hover,.fe:focus-visible,.emo .md:hover,.emo .md:focus-visible,.chip:hover{box-shadow:none;outline:none;border:1.5px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,conic-gradient(from var(--spin),#ffffff,#ffc08a,#e9d5ff,#9fb6ff,#ffffff) border-box;animation:orbSpin 3s linear infinite}
+.fe[aria-pressed=true]:hover,.emo .md[aria-pressed=true]:hover{background:linear-gradient(var(--ec),var(--ec)) padding-box,conic-gradient(from var(--spin),#ffffff,#ffc08a,#e9d5ff,#9fb6ff,#ffffff) border-box}
+/* primary buttons: a slow sheen */
+.btn.dk,.mbtn.main,.cta{background-image:linear-gradient(110deg,transparent 30%,#ffffff26 48%,transparent 66%);background-size:260% 100%;background-position:120% 0;transition:background-position 1.1s var(--glide),transform .5s var(--fluid),box-shadow .3s}
+.btn.dk:hover,.mbtn.main:hover,.cta:hover{background-position:-60% 0}
+/* checkbox: a soft burst of light when ticked */
+.hli.pop .box{animation:boxPop .7s var(--fluid)}
+@keyframes boxPop{0%{transform:scale(.6)}55%{transform:rotate(-8deg) scale(1.28);box-shadow:0 0 0 0 #ffc08acc,0 0 0 0 #c9b7ff99}100%{transform:rotate(-8deg) scale(1.1);box-shadow:0 0 0 14px #ffc08a00,0 0 0 24px #c9b7ff00}}
+.hli.pop .hb{animation:rowSquish .6s var(--fluid)}
+@keyframes rowSquish{35%{transform:scale(1.02,.94)}}
+/* chosen mood chip fills like liquid from the tap point */
+.emo .md.fill{animation:chipFill .7s var(--fluid)}
+@keyframes chipFill{0%{transform:scale(.88);clip-path:circle(18% at var(--fx,50%) 50%)}100%{transform:none;clip-path:circle(150% at var(--fx,50%) 50%)}}
+/* panels that open pour down like liquid */
+.pour{animation:pour .75s var(--glide) both}
+@keyframes pour{from{clip-path:inset(0 0 100% 0 round 18px);opacity:.3;filter:blur(6px)}to{clip-path:inset(0 0 0 0 round 18px)}}
+/* scroll reveal */
+.rv{opacity:0;filter:blur(12px);transform:translateY(18px) scale(.985);transition:opacity .8s var(--glide),filter .8s var(--glide),transform .9s var(--fluid)}
+.rv.in{opacity:1;filter:none;transform:none}
+/* toast grows out of a dot */
+.toast.on{animation:toastIn .8s var(--fluid)}
+@keyframes toastIn{0%{clip-path:inset(0 calc(50% - 24px) round 999px);filter:blur(6px)}100%{clip-path:inset(0 0 round 999px)}}
+/* the day-done card: ring opens into a card with a liquid notch */
+.donecard{position:relative;margin:6px 0 4px;padding:46px 22px 26px;border-radius:28px;text-align:center;color:#fff;overflow:visible;
+  background:radial-gradient(120% 80% at 0% 0%,#ff7a2e 0%,transparent 60%),radial-gradient(90% 70% at 100% 100%,#fff1e2 0%,transparent 65%),linear-gradient(160deg,#ff6a1f,#ffb07a 60%,#fde7d4);
+  -webkit-mask:radial-gradient(circle 26px at 50% 0,transparent 96%,#000 100%);mask:radial-gradient(circle 26px at 50% 0,transparent 96%,#000 100%);
+  animation:cardOpen 1s var(--glide) both}
+@keyframes cardOpen{from{clip-path:circle(22px at 50% 20px);filter:blur(4px)}to{clip-path:circle(150% at 50% 20px)}}
+.donewrap{position:relative}
+.donewrap .orb3{position:absolute;left:50%;top:0;translate:-50% -50%;z-index:2;--w:22px;--h:22px}
+.donecard b{display:block;font:500 24px/1.3 Kanit,sans-serif;color:#3a1606}
+.donecard p{margin:6px 0 0;font:300 14.5px/1.5 Kanit,sans-serif;color:#5a2a12}
+@media (prefers-reduced-motion:reduce){.rip{display:none}.rv{opacity:1;filter:none;transform:none}.pour,.donecard,.toast.on,.hli.pop .box,.hli.pop .hb,.emo .md.fill{animation:none}}
 </style>
 </head>
 <body>
@@ -1271,9 +1311,9 @@ function habitRow(hb,done){
   const bx=document.createElement('i');bx.className='box';const tx=document.createElement('div');tx.className='ht';const s=document.createElement('span');s.textContent=hb.name;const ls=document.createElement('small');ls.className='ls';ls.textContent=logTxt(sel,hb);ls.hidden=!ls.textContent;tx.append(s,ls);b.append(bx,tx);
   if(isX){const t=document.createElement('em');t.className='mc';t.textContent='วันนี้';b.append(t)}
   const nm=rec(sel).media.filter(m=>m.h===hb.id).length;if(nm){const q=document.createElement('em');q.className='mc';q.textContent=nm+' ภาพ';b.append(q)}
-  b.onclick=()=>{const was=done.includes(hb.id);toggle(hb.id);if(!was&&['dots','zig','chart'].includes(kindOf(hb.name))&&!logTxt(sel,hb)&&!openLog.has(hb.id)){openLog.add(hb.id);renderDay()}};
+  b.onclick=()=>{const was=done.includes(hb.id);toggle(hb.id);if(!was){const row=document.querySelector(`.hli[data-id="${hb.id}"]`);if(row){row.classList.remove('pop');void row.offsetWidth;row.classList.add('pop');setTimeout(()=>row.classList.remove('pop'),750)}}if(!was&&['dots','zig','chart'].includes(kindOf(hb.name))&&!logTxt(sel,hb)&&!openLog.has(hb.id)){openLog.add(hb.id);renderDay()}};
   const pen=document.createElement('button');pen.className='cam pen';pen.type='button';pen.innerHTML=PEN;pen.setAttribute('aria-label','บันทึกรายละเอียด '+hb.name);pen.setAttribute('aria-expanded',openLog.has(hb.id));if(logTxt(sel,hb))pen.classList.add('has');
-  pen.onclick=()=>{openLog.has(hb.id)?openLog.delete(hb.id):openLog.add(hb.id);renderDay();const f=document.querySelector(`.hli[data-id="${hb.id}"] .hlog input,.hli[data-id="${hb.id}"] .hlog textarea`);f&&openLog.has(hb.id)&&f.focus({preventScroll:true})};
+  pen.onclick=()=>{openLog.has(hb.id)?openLog.delete(hb.id):(openLog.add(hb.id),pourId=hb.id);renderDay();const f=document.querySelector(`.hli[data-id="${hb.id}"] .hlog input,.hli[data-id="${hb.id}"] .hlog textarea`);f&&openLog.has(hb.id)&&f.focus({preventScroll:true})};
   const cam=document.createElement('button');cam.className='cam';cam.type='button';cam.setAttribute('aria-label','ถ่ายภาพกิจกรรม '+hb.name);cam.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';cam.onclick=()=>{pendingH=hb.id;$('pick').click()};
   li.append(b,pen,cam);
   if(openLog.has(hb.id)){const box=document.createElement('div');box.className='hlog';const lg=logOf(sel,hb);
@@ -1288,7 +1328,7 @@ function habitRow(hb,done){
     const act=document.createElement('div');act.className='la';
     const sk=document.createElement('button');sk.type='button';sk.textContent=isX?'ลบรายการนี้':(sel===TODAY()?'วันนี้ขอพักข้อนี้':'วันนั้นพักข้อนี้');
     sk.onclick=()=>{upd(r=>{if(isX){r.extra=(r.extra||[]).filter(z=>z.id!==hb.id);if(r.log)delete r.log[hb.id]}else{r.skip=[...new Set([...(r.skip||[]),hb.id])];r.plus=(r.plus||[]).filter(z=>z!==hb.id)}r.done=r.done.filter(z=>z!==hb.id)});openLog.delete(hb.id);dayChanged()};
-    const ok=document.createElement('button');ok.type='button';ok.className='okb';ok.textContent='เสร็จ';ok.onclick=()=>{openLog.delete(hb.id);saveDay(sel);renderDay()};act.append(sk,ok);box.append(act);li.append(box)}
+    const ok=document.createElement('button');ok.type='button';ok.className='okb';ok.textContent='เสร็จ';ok.onclick=()=>{openLog.delete(hb.id);saveDay(sel);renderDay()};act.append(sk,ok);box.append(act);li.append(box);if(pourId===hb.id){pourId=null;box.classList.add('pour');flowIn(box)}}
   return li;
 }
 
@@ -1325,7 +1365,7 @@ function moodDone(){syncLive(sel);setStory(true);heads();renderAlbum();renderMon
 function editChecks(fn){upd(r=>{const c=(r.checks&&r.checks.length?r.checks:checksOf(sel)).map(x=>({...x,f:[...(x.f||[])]}));fn(c);r.checks=c;r.mood=c.length?c[c.length-1].e:'';r.story=null})}
 function pickEmo(k){
   const c=checksOf(sel),last=c[c.length-1];
-  if(!newCheck&&last&&last.e===k)return;
+  if(!newCheck&&last&&last.e===k)return;fillK=k;
   editChecks(a=>{if(newCheck||!a.length){const t=sel===TODAY()?Date.now():P(sel).getTime()+(9+a.length*3)*36e5;a.push({t,e:k,f:[],i:3})}else{const l=a[a.length-1];l.e=k;l.f=[]}});
   newCheck=false;moodDone();
 }
@@ -1333,14 +1373,14 @@ function renderMoodUI(){
   const c=checksOf(sel),last=newCheck?null:c[c.length-1];
   $('mzLbl').textContent=newCheck?'เลือกความรู้สึกของตอนนี้':sel===TODAY()?'ตอนนี้รู้สึกยังไง':'วันนั้นรู้สึกยังไง';
   const grp=(side,ttl)=>{const g=document.createElement('div');g.className='eg';const h=document.createElement('span');h.className='eh';h.textContent=ttl;g.append(h);
-    Object.entries(MOODS).filter(([,m])=>m.side===side).forEach(([k,m])=>{const b=document.createElement('button');b.className='md';b.type='button';b.dataset.k=k;const on=!!last&&last.e===k;b.setAttribute('aria-pressed',on);b.style.setProperty('--ec',m.col);b.style.setProperty('--et',m.tx);const i=document.createElement('i');b.append(i,m.l);b.title=skyOf(k).n;b.onclick=()=>pickEmo(k);g.append(b)});return g};
+    Object.entries(MOODS).filter(([,m])=>m.side===side).forEach(([k,m])=>{const b=document.createElement('button');b.className='md';b.type='button';b.dataset.k=k;const on=!!last&&last.e===k;b.setAttribute('aria-pressed',on);if(on&&fillK===k){b.classList.add('fill');b.style.setProperty('--fx',fillAt)}b.style.setProperty('--ec',m.col);b.style.setProperty('--et',m.tx);const i=document.createElement('i');b.append(i,m.l);b.title=skyOf(k).n;b.onclick=()=>pickEmo(k);g.append(b)});return g};
   $('moods').replaceChildren(grp(1,'☺ น่าพึงพอใจ'),grp(-1,'☹ ไม่น่าพึงพอใจ'));
   const F=$('feel');F.hidden=!last;
   if(last){const m=MOODS[last.e];F.style.setProperty('--ec',m.col);const h=document.createElement('p');h.className='fh';h.textContent='ลึกลงไปคือความรู้สึกแบบไหน (เลือกได้หลายข้อ)';
     const row=document.createElement('div');row.className='fr';m.f.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='fe';b.textContent=x;b.setAttribute('aria-pressed',(last.f||[]).includes(x));b.onclick=()=>{editChecks(a=>{const l=a[a.length-1];l.f=l.f.includes(x)?l.f.filter(y=>y!==x):[...l.f,x]});moodDone()};row.append(b)});
     const lv=document.createElement('div');lv.className='lv';const ll=document.createElement('span');ll.textContent='ระดับ';lv.append(ll);
     for(let n=1;n<=5;n++){const b=document.createElement('button');b.type='button';b.className='ld';b.setAttribute('aria-label','ระดับ '+n+' '+LVL[n-1]);b.setAttribute('aria-pressed',(last.i||3)>=n);b.style.setProperty('--s',(.55+n*.12).toFixed(2));b.onclick=()=>{editChecks(a=>{a[a.length-1].i=n});moodDone()};lv.append(b)}
-    const lt=document.createElement('em');lt.textContent=LVL[(last.i||3)-1];lv.append(lt);F.replaceChildren(h,row,lv)}
+    const lt=document.createElement('em');lt.textContent=LVL[(last.i||3)-1];lv.append(lt);F.replaceChildren(h,row,lv);if(fillK){F.classList.remove('pour');void F.offsetWidth;F.classList.add('pour');flowIn(row)}}fillK=null;
   const C=$('chk');C.replaceChildren();
   if(c.length){const ul=document.createElement('ul');ul.className='tl';
     c.forEach((x,j)=>{const m=MOODS[x.e],li=document.createElement('li');li.style.setProperty('--ec',m.col);const t=document.createElement('b');t.textContent=hhmm(x.t);const tx=document.createElement('span');tx.textContent=m.l+(x.f&&x.f.length?' · '+x.f.join(', '):'');const del=document.createElement('button');del.type='button';del.textContent='×';del.setAttribute('aria-label','ลบบันทึกเวลา '+hhmm(x.t));del.onclick=()=>{editChecks(a=>a.splice(j,1));newCheck=false;moodDone()};li.append(t,tx,del);ul.append(li)});C.append(ul)}
@@ -1700,6 +1740,14 @@ function playIntro(){
   setTimeout(()=>{const n=blurType(T,hi);const w=T.querySelector('.bt')?T.scrollWidth:0;const tw=Math.min(innerWidth*.9,[...T.querySelectorAll('.bt')].reduce((a,x)=>a+x.offsetWidth,0)+ (hi.split(' ').length-1)*14);I.style.setProperty('--tx',(tw/2+22)+'px');T.style.setProperty('--pad','0px');I.classList.add('typing');
     setTimeout(()=>{T.classList.add('out');I.classList.remove('typing');morph(O,[['pill',0],['dot',380],['ring',420]]);setTimeout(end,1100)},900+n*28)},1250);
 }
+
+/* ---------- fluid motion inside the app ---------- */
+const LQ='.btn,.mbtn,.md,.fe,.hb,.cta,.addck,.chip,.tabbar button,.seg button,.jtabs button,.cam,.okb,.tab';
+document.addEventListener('pointerdown',e=>{if(RM.matches)return;const b=e.target.closest(LQ);if(!b||b.disabled)return;b.classList.add('lqh');const r=b.getBoundingClientRect(),rs=Math.hypot(r.width,r.height)*2.2,d=document.createElement('i');d.className='rip';d.style.setProperty('--rs',rs+'px');d.style.setProperty('--rx',(e.clientX-r.left)+'px');d.style.setProperty('--ry',(e.clientY-r.top)+'px');b.append(d);setTimeout(()=>d.remove(),800);
+  if(b.matches('.emo .md'))fillAt=((e.clientX-r.left)/r.width*100).toFixed(0)+'%'},{passive:true});
+var fillAt=fillAt||'50%',fillK=fillK||null,pourId=pourId||null;
+const RIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');RIO.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+function revealScan(root=document){if(!RIO||RM.matches)return;root.querySelectorAll('.mtcard,.je,.book,.jempty,#month .wrap>*,#album .wrap>*,.tb2').forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('rv');RIO.observe(el)})}
 /* ---------- daily flow: one step at a time ---------- */
 const STEPS=[['เช้า','การ์ดเช้านี้','เปิดการ์ดหนึ่งใบเพื่อตั้งใจกับวันนี้'],['อารมณ์','ตอนนี้รู้สึกยังไง','เลือกอารมณ์ แล้วลงลึกว่าเป็นความรู้สึกแบบไหน'],['กิจกรรม','ทำอะไรไปบ้าง','ติ๊กที่ทำแล้ว กดดินสอเพื่อจด กดกล้องเพื่อถ่ายรูป'],['บันทึก','สามบรรทัดของวันนี้','เลือกสำนวนที่ชอบ หรือเขียนเองก็ได้'],['เก็บวัน','เก็บวันนี้ไว้','ตัด vlog บันทึกการ์ด แล้วแชร์']];
 let step=1,stepDir=1;
@@ -1710,7 +1758,7 @@ function renderSteps(){
   const[,t,h]=STEPS[step-1],isT=sel===TODAY(),tt=step===2&&!isT?'วันนั้นรู้สึกยังไง':step===3&&!isT?'วันนั้นทำอะไรไปบ้าง':step===4&&!isT?'สามบรรทัดของวันนั้น':t;if($('stTitle').getAttribute('aria-label')!==tt&&$('stTitle').textContent!==tt){const n=blurType($('stTitle'),tt);morph($('stOrb'),[['pill',0],['ring',380+n*28]])}$('stHint').textContent=h;
   document.querySelectorAll('.stp').forEach(x=>{const on=+x.dataset.s===step;const was=x.classList.contains('on');x.classList.toggle('on',on);x.classList.toggle('back',on&&stepDir<0);if(on&&!was)flowIn(x)});
   $('stBack').hidden=step<=1;
-  $('stNext').textContent=step<5?'ถัดไป · '+STEPS[step][0]+' ›':'เสร็จสำหรับวันนี้ ✓';
+  {const nl=step<5?'ถัดไป · '+STEPS[step][0]+' ›':'เสร็จสำหรับวันนี้ ✓',nb=$('stNext');if((nb.getAttribute('aria-label')||nb.textContent)!==nl){const sp=document.createElement('span');nb.replaceChildren(sp);blurType(sp,nl);nb.setAttribute('aria-label',nl)}}
   if(step===1)renderStepCard();
 }
 function setStep(k){stepDir=k>=step?1:-1;step=Math.max(1,Math.min(5,k));renderSteps();const p=document.querySelector('.panel');if(innerWidth>760)p.scrollTop=0;else{const y=p.getBoundingClientRect().top+scrollY-12;if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:RM.matches?'auto':'smooth'})}}
@@ -1722,7 +1770,7 @@ function renderStepCard(){
 }
 function showTab(t){
   document.body.classList.remove('t-today','t-mood','t-book','t-sum');document.body.classList.add('t-'+t);
-  document.querySelectorAll('#tabbar button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));moveBlob();document.querySelectorAll('body>section.band').forEach(x=>{if(getComputedStyle(x).display!=='none')flowIn(x.querySelector('.wrap'))});
+  document.querySelectorAll('#tabbar button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));moveBlob();document.querySelectorAll('body>section.band').forEach(x=>{if(getComputedStyle(x).display!=='none')flowIn(x.querySelector('.wrap'))});setTimeout(revealScan,60);
   scrollTo({top:0});
   if(t==='mood')renderTracker();if(t==='book'){renderJournal();renderAlbum()}if(t==='sum')renderMonth();if(t==='today')kick();
 }
@@ -1736,7 +1784,7 @@ function showTab(t){
   const det=document.querySelector('#share details');if(det)document.querySelector('#month .wrap').append(det);
   document.querySelector('.panel').append($('status'));
   $('stBack').onclick=()=>setStep(step-1);
-  $('stNext').onclick=()=>{if(step<5){setStep(step+1);return}const n=Math.max(0,dayN(sel)),b=$('doneBox');b.hidden=false;b.replaceChildren();const t=document.createElement('b');t.textContent='เก็บวันที่ '+n+' เรียบร้อย';const p=document.createElement('p');p.textContent=sel===TODAY()?'พรุ่งนี้เช้ามาเปิดการ์ดใบใหม่กันนะ':'บันทึกของวันนั้นครบแล้ว';b.append(t,p);b.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'nearest'})};
+  $('stNext').onclick=()=>{if(step<5){setStep(step+1);return}const n=Math.max(0,dayN(sel)),b=$('doneBox');b.hidden=false;b.replaceChildren();const w=document.createElement('div');w.className='donewrap';const o=document.createElement('i');o.className='orb3';o.dataset.shape='ring';const c=document.createElement('div');c.className='donecard';const t=document.createElement('b'),p=document.createElement('p');c.append(t,p);w.append(o,c);b.append(w);blurType(t,'เก็บวันที่ '+n+' เรียบร้อย',420);blurType(p,sel===TODAY()?'พรุ่งนี้เช้ามาเปิดการ์ดใบใหม่กันนะ':'บันทึกของวันนั้นครบแล้ว',900);morph(o,[['dot',0],['ring',700]]);b.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'nearest'})};
   document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
   const after=()=>{renderSteps();if(rec(TODAY()).card!=null&&sel===TODAY()&&step===1)setStep(2)};
   $('mStart').addEventListener('click',after);$('mSkip').addEventListener('click',()=>{if(sel===TODAY()&&step===1)setStep(2)});

@@ -1878,9 +1878,9 @@ setTimeout(()=>{if(!mSkipped)(function w(){document.documentElement.classList.co
 /* wide screens: the chosen card sits left, its words and buttons on the right */
 function sideLayout(el,i){
   const M=$('morning'),S2=$('mSide'),wide=innerWidth>=900;
-  if(!wide||!el||i==null){M.classList.remove('wide');S2.replaceChildren();if($('mSide').contains($('mfootBox')))document.querySelector('.morning').append($('mfootBox'));return}
+  if(!wide||!el||i==null){if(S2.contains($('mfootBox')))M.append($('mfootBox'));M.classList.remove('wide');S2.replaceChildren();return}
   const [cat,q,act]=DECK[i];M.classList.add('wide');el.style.setProperty('--x',(-Math.min(innerWidth*.2,330))+'px');
-  S2.replaceChildren();const d=document.createElement('p');d.className='ms-date';d.textContent=$('mDate').textContent;const c=document.createElement('span');c.className='ms-cat';c.textContent='การ์ด'+cat;
+  if(S2.contains($('mfootBox')))M.append($('mfootBox'));S2.replaceChildren();const d=document.createElement('p');d.className='ms-date';d.textContent=$('mDate').textContent;const c=document.createElement('span');c.className='ms-cat';c.textContent='การ์ด'+cat;
   const h=document.createElement('h3');h.className='ms-q';const a=document.createElement('p');a.className='ms-act';const al=document.createElement('b');al.textContent='ลองทำวันนี้';const at=document.createElement('span');a.append(al,at);
   const n=document.createElement('p');n.className='ms-no';n.textContent='No. '+String(i+1).padStart(3,'0')+' / '+DECK.length+' · ลากการ์ดเพื่อหมุนดูได้';
   S2.append(d,c,h,a,$('mfootBox'),n);let dl=350;q.split(' ').filter(Boolean).forEach(x=>{const sp=document.createElement('span');sp.style.display='block';h.append(sp);dl+=blurType(sp,x,dl)*28+60});blurType(at,act,dl+100);

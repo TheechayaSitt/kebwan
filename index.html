@@ -1474,11 +1474,11 @@ $('cut').onclick=async()=>{
       // progress dots, one per activity
       const HD=HB(d),n=HD.length,gap=Math.min(56,(W-160)/Math.max(1,n));HD.forEach((h,j)=>{const x=W/2-(n-1)*gap/2+j*gap,on=A[h.id]>=1||(g.h&&h.id===g.h.id),cur=g.h&&h.id===g.h.id;c.beginPath();c.arc(x,170,cur?14+3*Math.sin(t*6):11,0,Math.PI*2);if(on&&doneIds.includes(h.id)){c.fillStyle='#fff';c.fill()}else{c.lineWidth=3;c.strokeStyle='rgba(255,255,255,.55)';c.stroke()}});
       c.textAlign='center';c.fillStyle='#fff';c.font='600 24px Anuphan, sans-serif';c.fillText(g.k==='miss'?'ยังไม่ได้ทำ '+miss.length+' ข้อ':g.h?'กิจกรรมที่ '+g.step+' จาก '+doneIds.length+' ที่ทำวันนี้':'ภาพระหว่างวัน',W/2,230);
-      if(sp){c.save();c.translate(W/2,560);c.rotate(-.03+(g.h?(1-pop)*.08:0));drawStamp(c,sp,330,A,t);c.restore()}
       const e=ease((lt-.25)/.6);c.globalAlpha=e;c.fillStyle='#fff';
-      if(g.k==='miss'){c.font='700 52px Anuphan, sans-serif';c.fillText('พรุ่งนี้ค่อยทำ',W/2,920+(1-e)*20);c.font='500 30px Anuphan, sans-serif';miss.slice(0,4).forEach((h,j)=>c.fillText(h.name,W/2,985+j*44+(1-e)*20))}
-      else{const name=g.h?g.h.name:'ระหว่างวัน';let fs=58;c.font='700 '+fs+'px Anuphan, sans-serif';while(fs>30&&c.measureText(name).width>W-100){fs-=2;c.font='700 '+fs+'px Anuphan, sans-serif'}c.fillText(name,W/2,930+(1-e)*20);
-        c.font='500 30px Anuphan, sans-serif';c.fillText(g.h?(g.at?'ทำแล้ว '+hhmm(g.at)+' น.':'ทำแล้ว')+(g.n?' · ภาพ '+g.n+' ชิ้น':''):'อีก '+g.n+' ภาพของวันนี้',W/2,990+(1-e)*20)}
+      if(g.k==='miss'){c.font='600 56px Kanit, Anuphan, sans-serif';c.fillText('พรุ่งนี้ค่อยทำ',W/2,600+(1-e)*20);c.font='300 30px Kanit, Anuphan, sans-serif';miss.slice(0,4).forEach((h,j)=>c.fillText(h.name,W/2,670+j*46+(1-e)*20))}
+      else{const name=g.h?g.h.name:'ระหว่างวัน';let fs=58;c.font='600 '+fs+'px Kanit, Anuphan, sans-serif';while(fs>30&&c.measureText(name).width>W-100){fs-=2;c.font='600 '+fs+'px Kanit, Anuphan, sans-serif'}c.fillText(name,W/2,610+(1-e)*20);
+        c.font='300 30px Kanit, Anuphan, sans-serif';c.fillText(g.h?(g.at?'ทำแล้ว '+hhmm(g.at)+' น.':'ทำแล้ว')+(g.n?' · ภาพ '+g.n+' ชิ้น':''):'อีก '+g.n+' ภาพของวันนี้',W/2,670+(1-e)*20);
+        if(g.h){const lt2=logTxt(d,g.h);if(lt2){const e3=ease((lt-.55)/.6);c.globalAlpha=e3*.9;c.font='300 26px Kanit, Anuphan, sans-serif';const words=lt2.split(' '),lines=[];let cur='';words.forEach(w=>{const tt=cur?cur+' '+w:w;if(c.measureText(tt).width>W-140&&cur){lines.push(cur);cur=w}else cur=tt});if(cur)lines.push(cur);lines.slice(0,3).forEach((l,k)=>c.fillText(l,W/2,740+k*40+(1-e3)*14));c.globalAlpha=e}}}
       c.globalAlpha=1;c.textAlign='left';drawLogo(c,40,40,46,'#fff',true)}
     else{drawSky(c,W,H,moodOf(d),typeof t==='number'?t:0,11);
       if(sp){const e=ease(lt/1);c.save();c.translate(W/2,430);c.scale(.7+.3*e,.7+.3*e);c.rotate(-.04);c.globalAlpha=e;drawStamp(c,sp,320,null,t);if(sp.gold)sheen(c,320,t,sp.tier);c.restore();c.globalAlpha=1}
